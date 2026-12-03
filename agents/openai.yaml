@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coding Guide"
+  short_description: "Apply shared coding rules and capture lessons from real work"
+  default_prompt: "Use $coding-guide to apply relevant coding rules or learn from this conversation."
