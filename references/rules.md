@@ -40,6 +40,40 @@ Update this file only through an explicitly requested capture or maintenance ope
 - **Validation**: Pending real-task validation. A compliant description reads as a few sentences or bullets about the ticket's goal and contains none of the excluded sections. A description with root-cause analysis, proposed code, acceptance criteria, or test plans does not comply.
 - **Evidence**: Explicit user instruction captured on 2026-12-03, after a ticket was created with long problem, root-cause, proposed-fix, pre-merge, acceptance-criteria, and agent-notes sections.
 
+### CG-004: Structure feature and project design documents with the standard section set
+
+- **Type**: Personal preference; design-document convention.
+- **Applicability**: Creating a feature design or project design document, in any project.
+- **Action**: Use the sections below, in this order. Include every Must have section. Include Nice to have sections when they are relevant to the design.
+
+  | Category | Priority | Section | Content |
+  |---|---|---|---|
+  | Must have | P0 | Context | Project background, current state, and why the work is happening now |
+  | Must have | P0 | Problem & Goals | The problem to solve and the expected outcome |
+  | Must have | P0 | In Scope | What this effort explicitly delivers |
+  | Must have | P0 | Out of Scope | What this effort explicitly does not do, to prevent scope creep |
+  | Must have | P0 | Acceptance Criteria | Verifiable completion conditions that define when the work can be accepted |
+  | Must have | P1 | Users & Use Cases | Target users, core usage scenarios, and flows |
+  | Must have | P1 | Ownership & Stakeholders | Owner, contributors, reviewers, and decision makers |
+  | Must have | P1 | Design | Overall approach, system interactions, and interface or data design |
+  | Must have | P1 | Implementation Plan | How the work will land, task breakdown, and implementation order |
+  | Must have | P1 | Dependencies & Constraints | Prerequisites, external collaboration, and schedule or technical limits |
+  | Must have | P1 | Risks & Mitigations | Main risks, their impact, and how to avoid or respond to them |
+  | Must have | P1 | How to Test | Test approach, key scenarios, edge cases, and validation environments |
+  | Nice to have | P2 | Success Metrics | Post-launch metrics, baseline, target values, and observation period |
+  | Nice to have | P2 | Non-functional Requirements | Performance, security, privacy, availability, and compatibility requirements |
+  | Nice to have | P2 | Milestones & Deliverables | Phases, deliverables per phase, and key dates |
+  | Nice to have | P2 | Rollout & Rollback | Release, gradual rollout, data migration, and rollback plan |
+  | Nice to have | P2 | Observability & Operations | Logging, monitoring, alerting, troubleshooting, and maintenance ownership |
+  | Nice to have | P2 | Open Questions | Unresolved questions, their owners, and resolution deadlines |
+  | Nice to have | P3 | Alternatives & Trade-offs | Alternatives considered, the selection rationale, and accepted trade-offs |
+  | Nice to have | P3 | Decision Log & References | Key decisions, plus links to related documents, design files, and discussions |
+
+  When a Must have section has no confirmed content yet, keep the heading and mark it as TBD or not applicable with a short reason instead of omitting it or inventing content.
+- **Exceptions**: A template the user chose, or a section list the user gives for a specific document, takes precedence. This rule covers design documents only; Linear ticket descriptions follow CG-003, and the detail excluded there belongs in the design document.
+- **Validation**: Pending real-task validation. A compliant document contains all twelve Must have sections in the listed order, with no fabricated owners, dates, or metrics. A document missing a Must have heading, such as Out of Scope or Acceptance Criteria, does not comply.
+- **Evidence**: Explicit user instruction captured on 2026-12-03, providing the section list and priorities for feature and project designs.
+
 ## Retired IDs
 
 None yet.
