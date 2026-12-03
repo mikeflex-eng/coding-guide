@@ -29,7 +29,7 @@ For example, `/coding-guide rule capture the retry lesson` edits the rule librar
 
 The user has authorized committing and pushing coding-guide maintenance updates by default after validation. Apply this to `rule`, its `learn` alias, `global`, and explicitly requested maintenance of this skill. Do not ask for redundant publication confirmation. Follow the [Git workflow](references/learn.md#git-and-permissions), including its destination and unrelated-change checks. A request for a draft, local-only changes, or no commit/push overrides this default. Read-only requests and no-op updates do not create commits or trigger unrelated pushes. This authorization does not extend to ordinary coding tasks in business repositories.
 
-Only changes actually tracked in an authorized repository can be committed. The current personal global instruction file is outside this repository; report its local-only persistence rather than silently copying it into Git, moving it, or claiming it was pushed.
+Both the [coding rule library](references/rules.md) and [personal startup instructions](guidance/global.md) live in this repository and follow the same default commit-and-push workflow. The local Codex and Claude startup entries are symlinks to the shared repository source; preserve them when updating global guidance. Do not add unrelated home-directory files to Git.
 
 ## Coding workflow
 

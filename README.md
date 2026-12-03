@@ -35,15 +35,21 @@ Automatic matching is available; invoke explicitly when you need certainty. In a
 
 ## Personal startup integration
 
-Mike's current personal startup source is `/Users/mike/.codex/AGENTS.md`; `/Users/mike/.claude/CLAUDE.md` links to it. Both contain the same instruction to read coding-guide and its latest rules before coding. `global` edits that canonical file while preserving the Claude symlink. The external file is not tracked in this repository; updating it does not create a GitHub backup. Project instruction files are outside both maintenance modes.
+The personal startup source is [guidance/global.md](guidance/global.md), tracked in this repository. Mike's local entries form this chain:
 
-Use the existing personal startup arrangement rather than running installation commands that replace it. Installing only the skill discovery links does not install personal startup instructions for another machine. Check actual loading separately in each host; filesystem links alone do not prove it.
+```text
+~/.claude/CLAUDE.md -> ~/.codex/AGENTS.md -> /Users/mike/workspace/skills/coding-guide/guidance/global.md
+```
+
+Both hosts read the same English instructions to load coding-guide and its latest rules before coding. `global` edits the repository source while preserving both symlinks. Global guidance and the rule library are committed and pushed by default after validation. Project instruction files are outside both maintenance modes.
+
+Use the existing personal startup arrangement rather than replacing entries blindly. On another machine, first inspect and merge any existing personal instructions, then link the personal startup entries to the confirmed repository source. The absolute skill paths inside global guidance describe Mike's installation and must be adjusted for a different location. Installing only the skill discovery links does not install personal startup instructions. Check actual loading separately in each host; filesystem links alone do not prove it.
 
 ## Maintenance
 
 - Entry point: [SKILL.md](SKILL.md). Library: [references/rules.md](references/rules.md).
 - Rule workflow: [references/learn.md](references/learn.md). Global workflow: [references/global.md](references/global.md). After validation, tracked maintenance updates are committed and pushed to the verified upstream by default, under the user's standing authorization. Drafts, read-only requests, no-op updates, and explicit local-only or no-push instructions do not publish changes. This default does not apply to business-project coding tasks.
-- The current global instruction file is external and untracked. A global-only edit is saved locally and cannot be backed up by pushing this repository; no automatic mirror or source relocation is configured.
+- Global source: [guidance/global.md](guidance/global.md). Both global guidance and coding rules are versioned in this repository; local startup symlinks are installation entries rather than duplicate sources.
 - Repository: [mikeflex-eng/coding-guide](https://github.com/mikeflex-eng/coding-guide). Do not store raw conversations, credentials, or private business data.
 
 ## Validation scope
@@ -59,9 +65,9 @@ Format, links, language scans, and discovery-entry checks verify structure and p
 7. Sequential captures from both hosts must read the latest result. Reconcile or stop on concurrent target-file changes instead of overwriting them.
 8. Capture a lesson from a Chinese-language request and verify that every saved field is English. Reject Chinese characters in file content and filenames with the language checker.
 9. Bare `rule` and `global` display their separate destinations without writing; `learn` targets the same library as `rule`.
-10. A `global` edit updates only the canonical personal file, retains unrelated instructions, and leaves the Claude symlink intact. Repeating it without new information produces no further change.
+10. A `global` edit updates only guidance/global.md, retains unrelated instructions, and leaves both personal startup symlinks intact. Both hosts must read the updated source. Repeating it without new information produces no further change.
 11. Report missing, divergent, or overriding startup entries without overwriting them. Without global write permission, deliver an unapplied proposal. Never edit a business project's instruction files through these modes.
-12. A global-only edit to the current external file reports local persistence without claiming Git backup. Failed publication reports the actual local commit and pending push; unrelated business work is never published under this standing preference.
+12. A validated global update is committed and pushed just like a rule update. Failed publication reports the actual local commit and pending push; unrelated personal files and business work are never published under this standing preference.
 
 Run behavioral acceptance separately in Claude Code and Codex; success in one does not establish success in the other. Real-host behavioral acceptance has not yet been performed.
 
