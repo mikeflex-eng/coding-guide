@@ -1,6 +1,6 @@
 ---
 name: coding-guide
-description: Apply accumulated personal engineering rules when writing, changing, or reviewing code. Capture and maintain lessons from the current conversation when the user requests learn, rule updates, or lesson capture. Shared by local Claude Code and Codex.
+description: Apply personal engineering rules when writing, changing, or reviewing code. Use rule to maintain the coding rule library, global to maintain shared personal startup instructions, and learn as an alias for rule. Shared by local Claude Code and Codex.
 ---
 
 # Coding Guide
@@ -16,9 +16,14 @@ Before completing a repository update, run `python3 scripts/check_language.py` f
 ## Choose a mode
 
 - **Code** (default): Read the [rule library](references/rules.md), then follow the coding workflow below.
-- **Capture or maintain**: When the user explicitly requests `learn`, capture, revision, merging, or removal of rules, read the [learning workflow](references/learn.md) and the latest rule library first. Input may be in any language; saved content must be English.
+- **`rule`**: Maintain [references/rules.md](references/rules.md) using the [rule workflow](references/learn.md). Support adding, revising, merging, and removing rules. Bare `rule`, `rule list`, and `rule show` list active rules without writing. For `rule show CG-001`, show that rule and its status. Explain when an ID does not exist; never create it as a side effect of viewing.
+- **`global`**: Maintain shared personal startup instructions using the [global workflow](references/global.md). Bare `global`, `global list`, and `global show` display the current instructions and shared-entry status without writing.
+- **`learn`**: Backward-compatible alias for `rule`, with the same destination, deduplication, IDs, and permission boundaries. A bare `learn` lists rules, just like a bare `rule`.
+- Natural-language requests explicitly targeting personal startup instructions use the global workflow; requests to capture coding lessons use the rule workflow. Clarify an ambiguous destination rather than writing to both.
 - Discussing a rule or saying "this approach is useful" does not authorize a repository update.
-- On first use, when locating source files, or when host capabilities are limited, read [host adapters](references/hosts.md). Text such as `learn` after the skill name is interpreted by this skill, not a built-in platform subcommand.
+- On first use, when locating source files, or when host capabilities are limited, read [host adapters](references/hosts.md). `rule`, `global`, and `learn` are input interpreted by this skill, not built-in platform subcommands or separate skills. Treat them as modes when used as the leading command argument or explicitly requested, not merely because the word appears in a coding task.
+
+For example, `/coding-guide rule capture the retry lesson` edits the rule library, while `/coding-guide global add a requirement to report validation results` edits personal startup instructions. In Codex, use `$coding-guide` with the same arguments. These examples do not authorize any edit themselves. Accept requests in any language and save all maintained content in English. Do not maintain project instruction files through either mode.
 
 ## Coding workflow
 

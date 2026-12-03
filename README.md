@@ -1,6 +1,6 @@
 # coding-guide
 
-A personal coding skill shared by local Claude Code and Codex. Apply relevant accumulated rules and capture lessons from the current conversation on explicit request. The initial framework contains no active coding rules, background learning, history scanning, or automatic publication.
+A personal coding skill shared by local Claude Code and Codex. Apply accumulated rules, maintain the rule library with `rule`, and maintain shared personal startup instructions with `global`. The rule library currently has no active coding rules. No background learning, history scanning, or automatic publication is included.
 
 ## Repository language
 
@@ -23,15 +23,26 @@ ln -s /Users/mike/workspace/skills/coding-guide ~/.claude/skills/coding-guide
 | Purpose | Claude Code | Codex CLI / IDE |
 | --- | --- | --- |
 | Apply coding rules | `/coding-guide implement the current requirement` | `$coding-guide implement the current requirement` |
-| Capture a lesson | `/coding-guide learn capture the retry lesson we just discussed` | `$coding-guide learn capture the retry lesson we just discussed` |
-| Revise a rule | `/coding-guide learn revise CG-001 to clarify applicability` | `$coding-guide learn revise CG-001 to clarify applicability` |
+| View the rule library | `/coding-guide rule` | `$coding-guide rule` |
+| Capture a lesson | `/coding-guide rule capture the retry lesson we just discussed` | `$coding-guide rule capture the retry lesson we just discussed` |
+| Revise a rule | `/coding-guide rule update CG-001 to clarify applicability` | `$coding-guide rule update CG-001 to clarify applicability` |
+| View personal startup instructions | `/coding-guide global` | `$coding-guide global` |
+| Update personal startup instructions | `/coding-guide global add a requirement to report validation results` | `$coding-guide global add a requirement to report validation results` |
 
-`learn` is ordinary input interpreted by the skill. Automatic matching is available; invoke explicitly when you need certainty. In a long conversation, invoke again and request fresh file reads when needed. See [host adapters](references/hosts.md) for desktop and other interfaces. Local installation does not automatically synchronize web or cloud environments.
+`rule` and `global` are ordinary mode arguments interpreted by the skill, not new platform commands. Bare modes display their current content without writing. Explicit additions, edits, merges, and removals update the selected destination. `learn` remains an alias for `rule`. Both modes accept Chinese requests but save English content. Creating these modes does not add any example rule or change personal startup instructions.
+
+Automatic matching is available; invoke explicitly when you need certainty. In a long conversation, invoke again and request fresh file reads when needed. See [host adapters](references/hosts.md) for desktop and other interfaces. Local installation does not automatically synchronize web or cloud environments.
+
+## Personal startup integration
+
+Mike's current personal startup source is `/Users/mike/.codex/AGENTS.md`; `/Users/mike/.claude/CLAUDE.md` links to it. Both contain the same instruction to read coding-guide and its latest rules before coding. `global` edits that canonical file while preserving the Claude symlink. The external file is not tracked in this repository; updating it does not create a GitHub backup. Project instruction files are outside both maintenance modes.
+
+Use the existing personal startup arrangement rather than running installation commands that replace it. Installing only the skill discovery links does not install personal startup instructions for another machine. Check actual loading separately in each host; filesystem links alone do not prove it.
 
 ## Maintenance
 
 - Entry point: [SKILL.md](SKILL.md). Library: [references/rules.md](references/rules.md).
-- Update workflow: [references/learn.md](references/learn.md). Capture edits files by default; committing and pushing require corresponding authorization.
+- Rule workflow: [references/learn.md](references/learn.md). Global workflow: [references/global.md](references/global.md). Updates edit files by default; committing and pushing require corresponding authorization.
 - Repository: [mikeflex-eng/coding-guide](https://github.com/mikeflex-eng/coding-guide). Do not store raw conversations, credentials, or private business data.
 
 ## Validation scope
@@ -46,6 +57,9 @@ Format, links, language scans, and discovery-entry checks verify structure and p
 6. Without source write access, deliver an unapplied proposal. Capture-only authorization must not trigger a commit or push.
 7. Sequential captures from both hosts must read the latest result. Reconcile or stop on concurrent target-file changes instead of overwriting them.
 8. Capture a lesson from a Chinese-language request and verify that every saved field is English. Reject Chinese characters in file content and filenames with the language checker.
+9. Bare `rule` and `global` display their separate destinations without writing; `learn` targets the same library as `rule`.
+10. A `global` edit updates only the canonical personal file, retains unrelated instructions, and leaves the Claude symlink intact. Repeating it without new information produces no further change.
+11. Report missing, divergent, or overriding startup entries without overwriting them. Without global write permission, deliver an unapplied proposal. Never edit a business project's instruction files through these modes.
 
 Run behavioral acceptance separately in Claude Code and Codex; success in one does not establish success in the other. Real-host behavioral acceptance has not yet been performed.
 

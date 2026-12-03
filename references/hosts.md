@@ -8,11 +8,19 @@ Mike's local deployment is `/Users/mike/workspace/skills/coding-guide/`. This pa
 
 | Host | User-level discovery entry | Invocation |
 | --- | --- | --- |
-| Claude Code | `~/.claude/skills/coding-guide` | `/coding-guide` or `/coding-guide learn capture the lesson we just discussed` |
-| Codex CLI / IDE | `~/.agents/skills/coding-guide` | `$coding-guide` or `$coding-guide learn capture the lesson we just discussed` |
-| Current desktop host | Use the actual skill picker and available tools | Select coding-guide, then enter the task or `learn ...`; mention `$coding-guide` directly where supported |
+| Claude Code | `~/.claude/skills/coding-guide` | `/coding-guide`, `/coding-guide rule ...`, or `/coding-guide global ...` |
+| Codex CLI / IDE | `~/.agents/skills/coding-guide` | `$coding-guide`, `$coding-guide rule ...`, or `$coding-guide global ...` |
+| Current desktop host | Use the actual skill picker and available tools | Select coding-guide, then enter the task, `rule ...`, or `global ...`; mention `$coding-guide` directly where supported |
 
 Both discovery entries should be symlinks to the same source. Check existing entries before installation; do not replace another skill. Resolve references from the skill root, not the coding project's current directory.
+
+## Shared personal startup instructions
+
+In Mike's current installation, `/Users/mike/.codex/AGENTS.md` is the canonical English personal instruction file. `/Users/mike/.claude/CLAUDE.md` is a symlink to it. These startup entries require coding-guide and its latest rule library to be read before coding, independently of automatic skill matching. They are separate from the skill discovery entries above.
+
+Use [global mode](global.md) to maintain the canonical personal file without breaking the link; use [rule mode](learn.md) to maintain the repository's rule library. `learn` remains an alias for `rule`. Do not maintain project startup files or move the canonical source into this repository as a side effect. The personal startup file currently has no Git backup in this repository.
+
+Codex may prefer `AGENTS.override.md` in its home directory. Report a conflicting override rather than silently removing it. These paths describe local Codex and Claude Code; they do not establish web, Cowork, or cloud support.
 
 ## Use only capabilities available in the current host
 
