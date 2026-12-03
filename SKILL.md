@@ -25,6 +25,12 @@ Before completing a repository update, run `python3 scripts/check_language.py` f
 
 For example, `/coding-guide rule capture the retry lesson` edits the rule library, while `/coding-guide global add a requirement to report validation results` edits personal startup instructions. In Codex, use `$coding-guide` with the same arguments. These examples do not authorize any edit themselves. Accept requests in any language and save all maintained content in English. Do not maintain project instruction files through either mode.
 
+## Default commit and push
+
+The user has authorized committing and pushing coding-guide maintenance updates by default after validation. Apply this to `rule`, its `learn` alias, `global`, and explicitly requested maintenance of this skill. Do not ask for redundant publication confirmation. Follow the [Git workflow](references/learn.md#git-and-permissions), including its destination and unrelated-change checks. A request for a draft, local-only changes, or no commit/push overrides this default. Read-only requests and no-op updates do not create commits or trigger unrelated pushes. This authorization does not extend to ordinary coding tasks in business repositories.
+
+Only changes actually tracked in an authorized repository can be committed. The current personal global instruction file is outside this repository; report its local-only persistence rather than silently copying it into Git, moving it, or claiming it was pushed.
+
 ## Coding workflow
 
 1. Use the task, project conventions, and existing implementation to select applicable rules. Respect each rule's conditions and exceptions; leave unrelated rules out of the task.
