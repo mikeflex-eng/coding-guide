@@ -43,7 +43,7 @@ Update this file only through an explicitly requested capture or maintenance ope
 ### CG-004: Structure feature and project design documents with the standard section set
 
 - **Type**: Personal preference; design-document convention.
-- **Applicability**: Creating a feature design or project design document, in any project.
+- **Applicability**: The user explicitly asks for a feature design, project design, project document, or a similar design-level document, in any project. Do not apply it to tickets, pull request descriptions, or chat answers that were not requested as such a document.
 - **Action**: Use the sections below, in this order. Include every Must have section. Include Nice to have sections when they are relevant to the design.
 
   | Category | Priority | Section | Content |
@@ -69,10 +69,10 @@ Update this file only through an explicitly requested capture or maintenance ope
   | Nice to have | P3 | Alternatives & Trade-offs | Alternatives considered, the selection rationale, and accepted trade-offs |
   | Nice to have | P3 | Decision Log & References | Key decisions, plus links to related documents, design files, and discussions |
 
-  When a Must have section has no confirmed content yet, keep the heading and mark it as TBD or not applicable with a short reason instead of omitting it or inventing content.
+  When a Must have section has no confirmed content, or its content is unclear, ask the user specific questions about it and discuss it before filling it in. Do not omit the section or invent content such as owners, dates, or metrics. If the user answers TBD, keep the heading and mark the section TBD.
 - **Exceptions**: A template the user chose, or a section list the user gives for a specific document, takes precedence. This rule covers design documents only; Linear ticket descriptions follow CG-003, and the detail excluded there belongs in the design document.
-- **Validation**: Pending real-task validation. A compliant document contains all twelve Must have sections in the listed order, with no fabricated owners, dates, or metrics. A document missing a Must have heading, such as Out of Scope or Acceptance Criteria, does not comply.
-- **Evidence**: Explicit user instruction captured on 2026-12-03, providing the section list and priorities for feature and project designs.
+- **Validation**: Pending real-task validation. A compliant document contains all twelve Must have sections in the listed order, with no fabricated owners, dates, or metrics, and each unclear Must have section was raised with the user before it was filled in or marked TBD. A document missing a Must have heading, such as Out of Scope or Acceptance Criteria, or one that fills an unclear section with guesses, does not comply.
+- **Evidence**: Explicit user instructions captured on 2026-12-03, providing the section list and priorities for feature and project designs, then requiring questions for unclear Must have sections and limiting the rule to explicit design or project document requests.
 
 ## Retired IDs
 
