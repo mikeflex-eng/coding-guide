@@ -1,30 +1,36 @@
 ---
 name: coding-guide
-description: 在编写、修改或审查代码时应用个人积累的工程规则；在用户要求 learn、收录编码经验或修改规则时，从当前对话提炼并维护规则。适用于本机 Claude Code 与 Codex。
+description: Apply accumulated personal engineering rules when writing, changing, or reviewing code. Capture and maintain lessons from the current conversation when the user requests learn, rule updates, or lesson capture. Shared by local Claude Code and Codex.
 ---
 
 # Coding Guide
 
-用一份可持续维护的经验库改善编码决策。遵循用户当前要求和项目约定；本 skill 不扩大任务范围或操作权限。使用用户当前对话的语言回复。
+Improve coding decisions with one maintained rule library. Follow the current user request and project conventions without expanding the task or its permissions. Conversational replies may follow the user's language.
 
-## 选择用法
+## Repository language
 
-- **编码**：默认用法。读取 [规则库](references/rules.md)，按下述流程应用相关规则。
-- **收录或维护**：用户明确要求 `learn`、收录、修改、合并或删除规则时，先读取 [收录流程](references/learn.md) 与最新规则库。
-- 仅讨论某条规则或说“这个方法不错”，不视为修改规则库的指令。
-- 首次使用、定位源码或遇到宿主能力限制时，读取 [宿主适配](references/hosts.md)。命令后的 `learn` 是本 skill 解释的普通文本，不是平台内置子命令。
+All repository content must be in English, regardless of the input language. This includes instructions, rules, titles, examples, source summaries, comments, metadata, filenames, and commit messages. Translate or paraphrase non-English input into English before saving it. Never copy Chinese text, original quotations, or raw dialogue into the repository. This requirement also applies to future rule additions and edits.
 
-## 编码流程
+Before completing a repository update, run `python3 scripts/check_language.py` from the skill root and review the changed prose for English. The script detects Chinese characters and common Chinese punctuation; it cannot prove that all prose is English.
 
-1. 结合当前任务、项目约定与现有实现，判断规则库中的哪些条目适用。按条目的条件和例外使用；无关规则不加入工作。
-2. 在做出相关设计或实现决策前应用适用规则。规则缺少前提或与任务冲突时，说明具体差异并按当前要求处理，不擅自改写规则库。
-3. 以任务的可观察结果和改动风险决定验证方式。沿用项目现有检查；只有验证具体行为或风险确有价值时才新增测试。
-4. 交付时说明结果、完成的验证和实际限制；仅在规则影响了重要决策时提及对应编号，不逐条复述规则。
+## Choose a mode
 
-规则库为空时，正常完成用户的编码任务，不虚构已积累的经验。需要每次机械执行的约束应由项目检查或其他适当机制落实，不能把 skill 的自动匹配当作强制保证。
+- **Code** (default): Read the [rule library](references/rules.md), then follow the coding workflow below.
+- **Capture or maintain**: When the user explicitly requests `learn`, capture, revision, merging, or removal of rules, read the [learning workflow](references/learn.md) and the latest rule library first. Input may be in any language; saved content must be English.
+- Discussing a rule or saying "this approach is useful" does not authorize a repository update.
+- On first use, when locating source files, or when host capabilities are limited, read [host adapters](references/hosts.md). Text such as `learn` after the skill name is interpreted by this skill, not a built-in platform subcommand.
 
-## 持续维护边界
+## Coding workflow
 
-经验写入文件后才形成持久更新，不等于模型训练或跨聊天记忆。不能假设当前宿主能读取其他聊天；缺少依据时，请用户指出当前对话中的相关内容或提供必要摘要。已有长对话可能保留旧内容，明确要求刷新或维护时重新读取文件。
+1. Use the task, project conventions, and existing implementation to select applicable rules. Respect each rule's conditions and exceptions; leave unrelated rules out of the task.
+2. Apply relevant rules before making the associated design or implementation decision. If a rule lacks a required assumption or conflicts with the current task, explain the difference and follow the current requirements without silently changing the rule library.
+3. Choose validation based on observable outcomes and change risk. Reuse project checks; add tests only when they meaningfully verify a specific behavior or risk.
+4. Report the result, completed validation, and actual limitations. Mention rule IDs only when they affected an important decision; do not recite the library.
 
-共享流程和规则不依赖某个宿主独有的工具、占位符或界面配置。`agents/openai.yaml` 仅用于 Codex 界面元数据。
+When the library is empty, complete the coding task normally without inventing accumulated lessons. A skill's automatic selection is not an enforcement mechanism; mandatory mechanical constraints belong in appropriate project checks.
+
+## Persistence and portability
+
+A lesson persists through a file update, not through model training or shared chat memory. Do not assume access to other conversations. Request the relevant excerpt or summary when evidence is missing. Long conversations may retain older instructions; reread files when refreshing or maintaining this skill.
+
+Keep shared workflows independent of host-specific tools, placeholders, and interface metadata. `agents/openai.yaml` provides optional Codex interface metadata only.

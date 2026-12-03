@@ -1,19 +1,20 @@
-# 编码规则库
+# Coding Rule Library
 
-目前没有正式收录的规则。仅通过用户明确要求的收录或维护流程更新本文件，不将讨论中的示例自动转为规则。
+No rules have been captured yet. Update this file only through an explicitly requested capture or maintenance operation. Do not promote discussion examples into active rules automatically.
 
-## 维护约定
+## Maintenance conventions
 
-- 使用稳定编号 `CG-001`、`CG-002` 等；新增条目取生效条目和退役记录中实际分配编号的最大值加一，不统计说明中的示例。尚未分配编号时从 `CG-001` 开始，从不复用旧编号。
-- 区分“工程经验”和“个人偏好”。项目专属约定应优先保存在项目中；未经授权，不因收录请求直接修改其他项目文件。
-- 规则写明适用条件和具体做法，按需要补充例外；提供有区分度的验证方法或例子，并注明已验证还是待验证。
-- 来源只保留理解规则所需的简短背景，移除凭证、隐私、客户数据、专有代码及原始聊天全文。
-- 修改保留编号；合并或删除后将旧编号记入退役记录，注明合并目标或移除原因。移除规则正文不影响 Git 中已有历史。
+- Write every rule and all supporting content in English, even when the source conversation or capture request is in Chinese. Translate or paraphrase the evidence; do not retain original Chinese quotations.
+- Use stable IDs such as `CG-001` and `CG-002`. Allocate one above the largest ID actually assigned in active rules or retired records, ignoring example IDs in instructions. Start at `CG-001` when none have been assigned. Never reuse retired IDs.
+- Distinguish engineering lessons from personal preferences. Prefer project-local guidance for project-specific requirements; a capture request alone does not authorize editing other project files.
+- State applicability and concrete action, with exceptions where useful. Include a discriminating validation method or example, and label validation as verified or pending.
+- Keep only the short background needed to understand a lesson. Remove credentials, personal information, customer data, proprietary code, and raw conversation transcripts.
+- Preserve IDs when revising. Record retired IDs after merges or removal, including the merge target or removal reason. Removing rule text does not remove its Git history.
 
-## 生效规则
+## Active rules
 
-暂无。
+None yet.
 
-## 退役编号
+## Retired IDs
 
-暂无。
+None yet.

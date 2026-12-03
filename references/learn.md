@@ -1,38 +1,38 @@
-# 收录与维护经验
+# Capture and Maintain Lessons
 
-## 识别意图
+## Recognize intent
 
-支持 `learn 收录刚才这条经验`、`learn 修改 CG-001……`、自然语言要求收录、合并或删除规则。用户明确要求更新即可在现有权限内执行，无需重复确认。仅要求调研、建议、草稿或讨论时，只提供相应结果，不写入。
+Accept `learn capture the lesson we just discussed`, `learn revise CG-001 ...`, or equivalent natural-language requests to capture, merge, revise, or remove rules. Requests can be in any language. An explicit update request authorizes the corresponding file edit within existing permissions; do not ask for redundant confirmation. Research, advice, drafts, and discussion requests do not authorize writing.
 
-没有指出具体经验且当前对话存在多个合理候选时，先简短澄清，不凭猜测保存。缺少复现或验证依据不必阻止收录，但应明确标记“待验证”，不可声称已证实。
+If several lessons are plausible and the user has not identified one, ask a short clarification instead of guessing. Missing reproduction or validation evidence need not block capture, but mark the lesson as pending validation rather than claiming it is established.
 
-## 执行流程
+## Workflow
 
-1. **读取当前状态**：通过 [宿主适配](hosts.md) 定位本次使用的共享源码。读取最新 [规则库](rules.md)，检查该文件已有修改和仓库状态；不覆盖或提交无关改动。
-2. **提炼经验**：只根据用户指定的内容和当前可访问的证据，提取问题、适用条件、做法及必要例外。修复暂时成功不等于已证明根因，也不把一次项目特例推广为通用规则。
-3. **确定归属**：可跨项目复用的经验进入规则库；个人取舍标记为偏好。属于特定项目的命令、架构或业务限制，建议放入该项目约定，或按用户明确要求另存；不要强塞进共享规则。
-4. **检查重复与冲突**：按含义检查整个规则库。同一经验再次收录时合并有价值的新信息，无新增信息则保持文件不变；同一问题修订保留编号。相同范围内的冲突若无法从证据与用户要求解决，先呈现冲突并澄清；范围不同则写清边界。
-5. **做最小更新**：按规则库的编号约定新增或修订；合并、删除时保留退役编号记录。初次新增时替换“暂无”，保留维护约定。不得只为换一种措辞重复新增规则。
-6. **核查并交付**：写入前再读一次目标文件，确认与刚读取的版本一致；有并发更新则重新合并、重新分配编号，无法安全分离时停止写入并说明。写入后检查差异、编号和引用，说明更新内容、验证状态以及是否提交或推送。
+1. **Read current state**: Locate the shared source using [host adapters](hosts.md). Read the latest [rule library](rules.md), existing edits, and repository status. Do not overwrite or commit unrelated changes.
+2. **Extract the lesson in English**: Use only the user-selected material and accessible evidence to identify the problem, applicability, action, and meaningful exceptions. Translate or paraphrase non-English input before writing any repository content, including examples and source summaries. Do not retain Chinese quotations or raw dialogue. A temporarily successful fix does not establish a root cause; do not generalize a project exception into a universal rule.
+3. **Choose the destination**: Put reusable lessons in the library and label personal choices as preferences. Recommend project-local guidance for project commands, architecture, or business constraints, or save elsewhere only as explicitly requested. Do not force them into shared rules.
+4. **Check duplicates and conflicts**: Compare meaning across the entire library. Merge useful new information into an existing lesson; make no change if nothing new is added. Preserve the ID for a revision. Clarify unresolved conflicts in the same scope; document boundaries when the scopes differ.
+5. **Make a minimal update**: Follow ID allocation conventions. Record retired IDs for merges and removals. Replace "None yet." when adding the first entry, preserving maintenance conventions. Different wording alone does not justify a new rule.
+6. **Verify and deliver**: Reread the target immediately before writing and compare it with the version used to prepare the edit. Reconcile concurrent updates and reallocate new IDs if necessary; stop if changes cannot be separated safely. After writing, inspect the diff, IDs, links, and English wording. Run `python3 scripts/check_language.py` from the skill root. Fix any violations before reporting completion. Report the update, validation status, and whether it was committed or pushed.
 
-本流程通过重新读取和冲突检查降低并发覆盖风险，不提供文件锁或跨进程原子更新保证。两端同时修改时，应顺序收录；不能确定是否存在竞争时交付更新提案，避免冒险覆盖。
+Rereading reduces accidental overwrites but does not provide file locking or atomic updates across processes. Capture sequentially when both hosts are active. If a race cannot be ruled out, deliver an unapplied proposal instead of risking an overwrite.
 
-## 规则格式
+## Rule format
 
-每条规则保留以下信息，短规则可以合并行文，不要求写成长文：
+Preserve the following information; concise rules may combine fields rather than expanding into long documents. All values must be English:
 
-- `CG-编号：标题`
-- **类型**：工程经验或个人偏好。
-- **适用条件**：触发该决策的具体场景。
-- **做法**：可执行的判断或处理方式。
-- **例外**：有实际意义时填写。
-- **验证**：能区分正确与错误行为的检查或例子，注明已验证或待验证。
-- **依据**：简短问题背景和收录日期，不虚构来源、测试结果或根因。
+- `CG-ID: Title`
+- **Type**: Engineering lesson or personal preference.
+- **Applicability**: The concrete situation that triggers this decision.
+- **Action**: An actionable decision or procedure.
+- **Exceptions**: Include only when meaningful.
+- **Validation**: A check or example distinguishing correct from incorrect behavior; label it verified or pending.
+- **Evidence**: Short problem background and capture date. Do not invent sources, test results, or root causes.
 
-## Git 与权限
+## Git and permissions
 
-收录默认只更新文件并报告差异。只有用户明确授权提交或推送，或本次会话已有适用的持续授权时，才执行对应动作；提交与推送的授权分别判断。不要将一次推送授权解释为未来所有更新都可自动发布。
+Capture defaults to editing files and reporting the diff. Commit or push only when explicitly authorized, or when an applicable standing authorization exists in the current conversation. Evaluate commit and push authorization separately. A one-time push request does not authorize all future publication. Use English commit messages.
 
-提交时核对暂存内容，仅包含本次授权的变更。无法从同一文件的其他改动中安全分离时，保留文件并说明。推送冲突先读取远端变化并按内容合并；不强推、不重写他人提交。
+Inspect staged content before committing and include only authorized changes. If unrelated edits in the same file cannot be separated safely, preserve the file and explain. On push conflicts, read remote changes and reconcile content; do not force-push or rewrite another contributor's commits.
 
-宿主不能访问或写入共享源码时，明确交付“尚未应用的更新提案”，包含规则内容、适用范围和依据；用户带回本机后仍需读取最新规则库、检查重复，再分配最终编号。不要把临时文件、网页记忆或提案说成已保存到共享源码。
+When the host cannot access or write shared source, clearly label the result an unapplied update proposal. Write the proposal in English so it can be saved directly; include applicability and evidence. Applying it locally still requires reading the latest library, checking duplicates, and assigning the final ID. Never claim that a temporary file, web memory, or proposal was saved to shared source.
