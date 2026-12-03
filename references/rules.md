@@ -31,6 +31,15 @@ Update this file only through an explicitly requested capture or maintenance ope
 - **Validation**: Pending real-task validation. Confirm that relevant SQL was reviewed and findings or a no-change rationale were reported. For implemented optimizations, verify equivalent results and compare execution plans or representative performance measurements where available; do not claim measured gains without measurements.
 - **Evidence**: Explicit user instruction captured on 2026-12-03: review SQL-related code for optimization opportunities. No SQL execution or performance benchmark was performed during capture.
 
+### CG-003: Keep Linear ticket descriptions brief and scoped to what the ticket does
+
+- **Type**: Personal preference; ticket-writing convention.
+- **Applicability**: Creating a Linear ticket, or rewriting a ticket's description, in any project.
+- **Action**: Keep the title and description short. State only what the ticket will do. Leave out detailed context or background, design, implementation details, acceptance criteria, in-scope and out-of-scope lists, risks, and how-to-test sections, including collapsible notes sections that hold the same material. Keep that detail in the conversation, a design document, or the pull request.
+- **Exceptions**: Include a specific item when the user asks for it for that ticket, or when a ticket template the user chose requires it.
+- **Validation**: Pending real-task validation. A compliant description reads as a few sentences or bullets about the ticket's goal and contains none of the excluded sections. A description with root-cause analysis, proposed code, acceptance criteria, or test plans does not comply.
+- **Evidence**: Explicit user instruction captured on 2026-12-03, after a ticket was created with long problem, root-cause, proposed-fix, pre-merge, acceptance-criteria, and agent-notes sections.
+
 ## Retired IDs
 
 None yet.
