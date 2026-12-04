@@ -40,6 +40,15 @@ Maintain this library through coding-read rule or its learn alias using the [sha
 - **Validation**: Pending real-task validation. The same example can be traced across the explanation and diagram with consistent values and states; observed facts, synthetic values, and unknowns remain distinguishable.
 - **Evidence**: User requirements captured on 2026-12-03: use data-flow examples to make repository and business learning understandable.
 
+### CR-005: Read the latest counterpart implementation and explain cross-module interactions
+
+- **Type**: Personal preference; cross-module learning convention.
+- **Applicability**: The flow being explained interacts with another module, service, or repository.
+- **Action**: Identify the counterpart and read the relevant code on both sides of the interaction, not just the caller, generated client, interface, or documentation. Verify the counterpart's latest relevant source using the user's requested branch or version, or its current default branch when none is specified. Refresh remote references when needed and permitted, and inspect the source without switching branches, discarding local edits, or merging into a business checkout merely to read it. Cite the branch or version and commit actually inspected; do not describe an unrefreshed local checkout as latest. Explain the business purpose, trigger, caller-to-callee path, request or event data, callee decisions, state changes and side effects, response or downstream event, and how the caller uses the result. Cover material synchronous/asynchronous boundaries, errors, retries, and idempotency where supported by code. Extend the flowchart or sequence diagram and the consistent data example from CR-003 and CR-004 across this boundary.
+- **Exceptions**: Limit reading to code needed for the interaction rather than recursively auditing all dependencies. If the consuming project uses an older dependency or contract than the counterpart's latest code, distinguish the versions and explain compatibility differences; latest source does not prove the deployed behavior. If counterpart source or freshness cannot be verified, name the module, missing evidence, and resulting limits. Do not substitute a client stub or an inferred implementation and claim complete interaction coverage.
+- **Validation**: Pending real-task validation. An explanation identifies inspected source revisions on both sides, traces concrete data across the boundary, and supports the interaction details with counterpart code. Missing access, version differences, and runtime uncertainty are explicit.
+- **Evidence**: Explicit user instruction captured on 2026-12-03: when a flow interacts with another module, read the relevant latest code in that module and explain the interaction in detail. No counterpart repository was refreshed or analyzed during rule capture.
+
 ## Retired IDs
 
 None yet.
