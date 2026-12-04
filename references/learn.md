@@ -22,7 +22,7 @@ A request explicitly targeting personal startup instructions uses [global mode](
 
 ## Repository-wide conventions
 
-All saved repository content must be English, including titles, examples, evidence summaries, metadata, comments, filenames, and commit messages. Accept input in any language and translate or paraphrase it before saving. Do not copy Chinese quotations, raw transcripts, secrets, personal data, or proprietary business code into the repository. User-facing explanations and artifacts outside this repository follow the user's requested language.
+All saved repository content must be English, including titles, examples, evidence summaries, metadata, comments, filenames, and commit messages. Accept input in any language and translate or paraphrase it before saving. Do not copy Chinese quotations, raw transcripts, secrets, personal data, or proprietary business code into the repository. The [shared document-language policy](../guidance/global.md#document-language) also requires all Notion documents to be English. Obsidian follows its conversation and vault rules without an English-only requirement; conversational replies and other artifacts follow the user's requested language.
 
 Within the selected library, use stable IDs. Allocate one above the largest ID actually assigned in active or retired records, ignoring illustrative IDs in instructions. Reading begins at `CR-001`; writing retains `CG-001` and continues that sequence. Revisions retain IDs. Merges or removals record the retired ID and target or reason; never reuse it. Deleting current text does not erase Git history.
 

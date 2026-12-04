@@ -88,7 +88,7 @@ The shared global file selects coding-read or coding-write by task goal and requ
 
 ## Maintenance and language
 
-All repository files, examples, comments, metadata, filenames, and commit messages must be English. Translate or paraphrase Chinese capture requests before saving; do not retain raw Chinese quotations or transcripts. Explanations can follow the user's language, and this repository policy does not override language requested for external artifacts.
+All repository files, examples, comments, metadata, filenames, and commit messages must be English. Translate or paraphrase Chinese capture requests before saving; do not retain raw Chinese quotations or transcripts. The [shared document-language policy](guidance/global.md#document-language) also requires every Notion document to be English, including its title, body, headings, tables, captions, and diagram labels. For Linear-derived page names, translate a non-English issue title while preserving the identifier and leaving the issue unchanged. Obsidian has no English-only requirement here and follows its conversation and vault rules. Conversational explanations and other artifacts follow the user's requested language.
 
 Follow [shared rule maintenance](references/learn.md) and [shared global maintenance](references/global.md). After validation, authorized repository maintenance is committed and pushed by default, unless explicitly opted out. Read-only learning, ordinary engineering tasks, no-op updates, and drafts do not publish unrelated work. Both canonical rule libraries and global guidance are versioned; personal symlinks are installation entries only. Earlier Git commits retain their original content without history rewriting.
 

@@ -14,7 +14,7 @@ Improve engineering deliverables with a maintained rule library. Use this skill 
 - **`learn`**: Backward-compatible alias for `rule`, including its read-only bare invocation.
 - **`global`**: Use the [shared global workflow](../../references/global.md) to view or maintain [one shared personal instruction file](../../guidance/global.md), the same destination as coding-read global. Bare `global`, `global list`, and `global show` are read-only.
 
-Treat mode words as leading arguments or explicit maintenance intent, not incidental words in a coding task. Explicit add, revise, merge, or remove requests authorize the named edit; praise, discussion, and drafts do not. Accept any input language. Saved repository content must be English under the [shared maintenance conventions](../../references/learn.md). Conversational replies and artifacts outside this repository follow the user's requested language.
+Treat mode words as leading arguments or explicit maintenance intent, not incidental words in a coding task. Explicit add, revise, merge, or remove requests authorize the named edit; praise, discussion, and drafts do not. Accept any input language. Saved repository content must be English under the [shared maintenance conventions](../../references/learn.md). Follow the [shared document-language policy](../../guidance/global.md#document-language): all Notion documents must be English, while Obsidian follows its own conversation and vault rules without an English-only requirement. Conversational replies and other artifacts follow the user's requested language.
 
 ## Task workflow
 

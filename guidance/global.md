@@ -17,6 +17,14 @@ Follow the user's current requirements and applicable project instructions. Do n
 
 Report actual validation and material limitations, mentioning rule IDs only when they affect an important decision. File paths and symlink checks do not prove that either host executed a workflow correctly.
 
+## Document language
+
+Write all documents created or updated in Notion in English, regardless of the conversation or source language. This applies to every Notion destination and document type, not only project or design pages. Use English for titles, body prose, headings, table text, captions, diagram labels, and explanatory quotations. Translate or paraphrase non-English source material faithfully while preserving technical identifiers and links.
+
+For a Notion page named from a Linear issue, keep the issue identifier unchanged. Use its exact title when already English; otherwise translate the title into English for the Notion page without renaming the Linear issue. Do not copy a non-English ticket title verbatim into a Notion document.
+
+Obsidian documents have no English-only requirement from this guidance. Follow their conversation language, vault rules, and templates. Reading a non-English Notion source does not require translating that source in place. This language preference does not authorize bulk translation or rewriting of unrelated existing pages.
+
 ## Maintain shared guidance
 
 Both skills support rule and global. Rule updates only the calling skill's library: coding-read uses CR IDs, coding-write retains CG IDs. Global from either skill maintains this same shared file. Capture or change rules and instructions only on an explicit user request; ordinary learning, coding, tickets, and documentation do not authorize rewriting personal or project guidance.
