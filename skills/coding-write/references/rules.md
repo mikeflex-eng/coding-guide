@@ -74,6 +74,15 @@ Update this file only through an explicitly requested capture or maintenance ope
 - **Validation**: Pending real-task validation. A compliant document contains all twelve Must have sections in the listed order, with no fabricated owners, dates, or metrics, and each unclear Must have section was raised with the user before it was filled in or marked TBD. A document missing a Must have heading, such as Out of Scope or Acceptance Criteria, or one that fills an unclear section with guesses, does not comply.
 - **Evidence**: Explicit user instructions captured on 2026-12-03, providing the section list and priorities for feature and project designs, then requiring questions for unclear Must have sections and limiting the rule to explicit design or project document requests.
 
+### CG-005: Save project documents under Notion Projects with the Linear ticket title
+
+- **Type**: Personal preference; project-document placement and naming convention.
+- **Applicability**: Creating or saving project documentation, including design documents and general project documents, through coding-write.
+- **Action**: Read the default destination and title format from [config.json](../config.json) and follow the [project-document workflow](project-documents.md). Create a new page directly under the configured Notion Projects parent, using the same parent/child relationship the user described for Projects and project1. Use the related Linear issue identifier followed by its exact title, for example `SET-123 create service`. Obtain the actual issue information rather than inventing it. Verify the saved page's parent, title, body, and URL before reporting completion.
+- **Exceptions**: An explicit destination or draft-only request takes precedence. Update an explicitly identified existing document instead of creating a new page. Code-only, ticket-only, and learning requests do not automatically create project pages. Missing ticket information, inaccessible services, or an unverified creation outcome must be reported rather than filled in or retried blindly; preserve the user's choice of hierarchy without guessing its schema.
+- **Validation**: Pending live Notion/Linear validation. A successful document save has a new child-page URL, the configured parent relationship, and the verified Linear-derived title and intended content. The project1 example and configured parent were supplied by the user but could not be inspected during capture.
+- **Evidence**: Explicit user instruction captured on 2026-12-04: project documentation should default to a new page under the specified Notion Projects page, matching the Projects/project1 relationship, with a title based on the Linear ticket identifier and title.
+
 ## Retired IDs
 
 None yet.

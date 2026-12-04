@@ -1,0 +1,10 @@
+{
+  "project_documents": {
+    "default_provider": "notion",
+    "notion_parent_page_url": "https://app.notion.com/p/getflex/Projects-42c4b351646a80c59be3d4feb55d5864?source=copy_link",
+    "notion_parent_page_id": "42c4b351-646a-80c5-9be3-d4feb55d5864",
+    "placement": "direct-child-page",
+    "reference_child_title": "project1",
+    "title_template": "{issue_identifier} {issue_title}"
+  }
+}

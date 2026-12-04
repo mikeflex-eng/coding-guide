@@ -59,6 +59,12 @@ Bare rule, learn, or global displays content without writing. Explicit additions
 
 These are skill-interpreted arguments, not new built-in platform commands. No maintenance command is needed to apply existing rules. Legacy coding-guide rule and learn requests route to coding-write; legacy global uses the same shared destination. Explicit legacy learning requests route to coding-read. A long-running conversation may need a fresh invocation or file refresh after migration.
 
+## Project document delivery
+
+Coding-write defaults project documentation, including design and general project documents, to a new Notion child page under the Projects destination configured in [skills/coding-write/config.json](skills/coding-write/config.json). The title is the actual Linear issue identifier plus its title, such as `SET-123 create service`. The requested hierarchy is Projects containing the new page, like the user's project1 example. See the [document workflow](skills/coding-write/references/project-documents.md) and CG-005 for lookup, read-back verification, retry behavior, and explicit overrides.
+
+Draft-only requests and explicit destinations take precedence. Code-only and ticket-only tasks do not create Notion pages. The destination is configured, but the live Projects/project1 hierarchy and actual page creation remain unverified until available authorized Notion/Linear access can be used; configuration success alone is not a successful document save.
+
 ## Local installation
 
 Resolve the repository's actual location before installing. On Mike's machine, inspect existing entries first and do not overwrite unrelated files or skills. Add these discovery links when absent:
