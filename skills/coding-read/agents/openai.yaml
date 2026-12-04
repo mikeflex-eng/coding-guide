@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coding Read"
+  short_description: "Learn business flows from documents and source code"
+  default_prompt: "Use $coding-read to explain this business flow using documentation, source code, a diagram, and an example."

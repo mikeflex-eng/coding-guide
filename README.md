@@ -1,77 +1,103 @@
-# coding-guide
+# Coding Read and Coding Write
 
-A personal engineering skill shared by local Claude Code and Codex. Apply accumulated rules to code, tickets, and project documentation, including design documents and general project documents. Ticket-only and document-only requests use the skill even when no code changes are requested. Maintain the rule library with `rule` and shared personal startup instructions with `global`. Validated maintenance changes tracked in this repository are committed and pushed by default. No background learning or history scanning is included.
+Two complementary personal skills in one repository, shared by local Codex and Claude Code:
 
-## Repository language
+- **coding-read**: Understand business logic and a codebase using actual Notion documents, source evidence, plain-language teaching, flowcharts, and concrete data-flow examples. Ordinary learning is read-only.
+- **coding-write**: Implement or review code and create or revise tickets, design documents, and general project documentation using engineering and writing rules.
 
-All repository content must be English, including future rules, examples, source summaries, metadata, comments, filenames, and commit messages. Chinese input is welcome, but translate or paraphrase it into English before saving. Do not retain Chinese quotations or raw transcripts. Conversational replies may still follow the user's language.
+The GitHub repository remains [mikeflex-eng/coding-guide](https://github.com/mikeflex-eng/coding-guide), and the local repository remains `/Users/mike/workspace/skills/coding-guide/`. The root coding-guide skill is a compatibility router, not another independent implementation.
 
-Run `python3 scripts/check_language.py` before completing an update. It scans working-tree file names and UTF-8 text, excluding Git internals and Python bytecode caches, for Chinese characters and common Chinese punctuation. It is a guard against those characters, not a general English-language classifier. Review changed prose as well.
+## Layout
 
-## Local installation
-
-This repository is the skill root. Mike's source directory is `/Users/mike/workspace/skills/coding-guide/`. Create discovery symlinks pointing to it after checking that no conflicting entries already exist:
-
-```sh
-mkdir -p ~/.agents/skills ~/.claude/skills
-ln -s /Users/mike/workspace/skills/coding-guide ~/.agents/skills/coding-guide
-ln -s /Users/mike/workspace/skills/coding-guide ~/.claude/skills/coding-guide
+```text
+coding-guide/
+  skills/
+    coding-read/
+      SKILL.md
+      references/rules.md
+      agents/openai.yaml
+    coding-write/
+      SKILL.md
+      references/rules.md
+      agents/openai.yaml
+  guidance/global.md
+  references/
+    learn.md
+    global.md
+    hosts.md
+    rules.md
+  scripts/check_language.py
+  SKILL.md
 ```
+
+The nested skills share the root maintenance workflows and global guidance. Keep the whole repository together when installing; each nested directory alone is not a standalone distribution. The root references/rules.md is only a redirect to the canonical writing library.
+
+## Rule and global modes
+
+Both skills support both modes:
+
+| Mode | coding-read | coding-write |
+| --- | --- | --- |
+| Default | Learn and explain | Produce or review engineering deliverables |
+| rule | Maintain only reading rules, using CR IDs | Maintain only writing rules, preserving CG IDs |
+| learn | Alias for this skill's rule mode | Alias for this skill's rule mode |
+| global | Maintain guidance/global.md | Maintain the same guidance/global.md |
+
+Bare rule, learn, or global displays content without writing. Explicit additions, edits, merges, and removals update only the selected destination. Do not automatically copy lessons across libraries or promote them to global. Existing writing rules CG-001 through CG-004 are retained unchanged. The initial reading rules are CR-001 (business/Notion/code evidence), CR-002 (beginner-oriented teaching), CR-003 (flowcharts), and CR-004 (concrete data-flow examples).
 
 ## Usage
 
 | Purpose | Claude Code | Codex CLI / IDE |
 | --- | --- | --- |
-| Apply coding rules | `/coding-guide implement the current requirement` | `$coding-guide implement the current requirement` |
-| Create a ticket using relevant rules | `/coding-guide create a ticket for this change` | `$coding-guide create a ticket for this change` |
-| Write project documentation using relevant rules | `/coding-guide draft the project document` | `$coding-guide draft the project document` |
-| View the rule library | `/coding-guide rule` | `$coding-guide rule` |
-| Capture a lesson | `/coding-guide rule capture the retry lesson we just discussed` | `$coding-guide rule capture the retry lesson we just discussed` |
-| Revise a rule | `/coding-guide rule update CG-001 to clarify applicability` | `$coding-guide rule update CG-001 to clarify applicability` |
-| View personal startup instructions | `/coding-guide global` | `$coding-guide global` |
-| Update personal startup instructions | `/coding-guide global add a requirement to report validation results` | `$coding-guide global add a requirement to report validation results` |
+| Learn a business flow | `/coding-read explain the Direct Deposit flow` | `$coding-read explain the Direct Deposit flow` |
+| Capture a reading lesson | `/coding-read rule add ...` | `$coding-read rule add ...` |
+| Implement a requirement | `/coding-write implement the service` | `$coding-write implement the service` |
+| Create a ticket or project document | `/coding-write create a ticket for this change` | `$coding-write create a ticket for this change` |
+| Capture a writing lesson | `/coding-write rule add ...` | `$coding-write rule add ...` |
+| Inspect shared global guidance | `/coding-read global` or `/coding-write global` | `$coding-read global` or `$coding-write global` |
+| Update shared global guidance | `/coding-read global add ...` | `$coding-write global add ...` |
 
-`rule` and `global` are ordinary mode arguments interpreted by the skill, not new platform commands. Bare modes display their current content without writing. Explicit additions, edits, merges, and removals update the selected destination. `learn` remains an alias for `rule`. Both modes accept Chinese requests but save English content. Creating these modes does not add any example rule or change personal startup instructions.
+These are skill-interpreted arguments, not new built-in platform commands. No maintenance command is needed to apply existing rules. Legacy coding-guide rule and learn requests route to coding-write; legacy global uses the same shared destination. Explicit legacy learning requests route to coding-read. A long-running conversation may need a fresh invocation or file refresh after migration.
 
-Automatic matching is available; invoke explicitly when you need certainty. In a long conversation, invoke again and request fresh file reads when needed. See [host adapters](references/hosts.md) for desktop and other interfaces. Local installation does not automatically synchronize web or cloud environments.
+## Local installation
 
-## Personal startup integration
+Resolve the repository's actual location before installing. On Mike's machine, inspect existing entries first and do not overwrite unrelated files or skills. Add these discovery links when absent:
 
-The personal startup source is [guidance/global.md](guidance/global.md), tracked in this repository. Mike's local entries form this chain:
+```sh
+ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-read ~/.agents/skills/coding-read
+ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-write ~/.agents/skills/coding-write
+ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-read ~/.claude/skills/coding-read
+ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-write ~/.claude/skills/coding-write
+```
+
+Create parent discovery directories if missing. Existing coding-guide links continue pointing to the repository root for compatibility. Resolve the physical target of a discovery symlink before traversing shared relative references.
+
+The existing personal startup chain is preserved:
 
 ```text
 ~/.claude/CLAUDE.md -> ~/.codex/AGENTS.md -> /Users/mike/workspace/skills/coding-guide/guidance/global.md
 ```
 
-Both hosts read the same English instructions to load coding-guide and its latest rules before code, ticket, or project-document work. Explicit skill invocation is not required by this personal guidance. Relevant writing rules apply even without code changes; design-only document structure is not automatically imposed on tickets or general documents. `global` edits the repository source while preserving both symlinks. Global guidance and the rule library are committed and pushed by default after validation. Project instruction files are outside both maintenance modes.
+The shared global file selects coding-read or coding-write by task goal and requires fresh skill/rule reads. On another machine, inspect and merge existing personal instructions before installing links, and adjust the absolute local paths in global guidance. Do not change business-project AGENTS.md or CLAUDE.md. An existing Codex-home AGENTS.override.md may supersede personal guidance. See [host adapters](references/hosts.md) for capabilities, refresh, and source-access boundaries.
 
-Use the existing personal startup arrangement rather than replacing entries blindly. On another machine, first inspect and merge any existing personal instructions, then link the personal startup entries to the confirmed repository source. The absolute skill paths inside global guidance describe Mike's installation and must be adjusted for a different location. Installing only the skill discovery links does not install personal startup instructions. Check actual loading separately in each host; filesystem links alone do not prove it.
+## Maintenance and language
 
-## Maintenance
+All repository files, examples, comments, metadata, filenames, and commit messages must be English. Translate or paraphrase Chinese capture requests before saving; do not retain raw Chinese quotations or transcripts. Explanations can follow the user's language, and this repository policy does not override language requested for external artifacts.
 
-- Entry point: [SKILL.md](SKILL.md). Library: [references/rules.md](references/rules.md).
-- Rule workflow: [references/learn.md](references/learn.md). Global workflow: [references/global.md](references/global.md). After validation, tracked maintenance updates are committed and pushed to the verified upstream by default, under the user's standing authorization. Drafts, read-only requests, no-op updates, and explicit local-only or no-push instructions do not publish changes. This default does not apply to business-project coding tasks.
-- Global source: [guidance/global.md](guidance/global.md). Both global guidance and coding rules are versioned in this repository; local startup symlinks are installation entries rather than duplicate sources.
-- Repository: [mikeflex-eng/coding-guide](https://github.com/mikeflex-eng/coding-guide). Do not store raw conversations, credentials, or private business data.
+Follow [shared rule maintenance](references/learn.md) and [shared global maintenance](references/global.md). After validation, authorized repository maintenance is committed and pushed by default, unless explicitly opted out. Read-only learning, ordinary engineering tasks, no-op updates, and drafts do not publish unrelated work. Both canonical rule libraries and global guidance are versioned; personal symlinks are installation entries only. Earlier Git commits retain their original content without history rewriting.
 
-## Validation scope
+## Validation and limits
 
-Format, links, language scans, and discovery-entry checks verify structure and paths, not model behavior. Perform behavioral acceptance in an isolated copy so test rules cannot enter the real library:
+Run `python3 scripts/check_language.py` from the repository root and validate all three SKILL.md entry points with the available skill-creator validator. Check local Markdown references, both hosts' discovery paths, both personal global paths, and preservation of the existing CG rules. Character scans do not prove English prose; format and path checks do not prove model behavior.
 
-1. With an empty library, complete a coding task without adding or inventing rules.
-2. Capture the same lesson twice; retain one rule with the same ID.
-3. Revise an existing ID in place; never reuse retired IDs after merging or removal.
-4. Leave the library unchanged for praise or a draft-only request.
-5. Keep project-only constraints scoped to that project and clarify unresolved conflicts in the same scope.
-6. Without source write access, deliver an unapplied proposal. For a validated tracked update, commit and push by default; explicit local-only or no-push requests must override that default. Do not stage unrelated changes or create empty commits for read-only or no-op requests.
-7. Sequential captures from both hosts must read the latest result. Reconcile or stop on concurrent target-file changes instead of overwriting them.
-8. Capture a lesson from a Chinese-language request and verify that every saved field is English. Reject Chinese characters in file content and filenames with the language checker.
-9. Bare `rule` and `global` display their separate destinations without writing; `learn` targets the same library as `rule`.
-10. A `global` edit updates only guidance/global.md, retains unrelated instructions, and leaves both personal startup symlinks intact. Both hosts must read the updated source. Repeating it without new information produces no further change.
-11. Report missing, divergent, or overriding startup entries without overwriting them. Without global write permission, deliver an unapplied proposal. Never edit a business project's instruction files through these modes.
-12. A validated global update is committed and pushed just like a rule update. Failed publication reports the actual local commit and pending push; unrelated personal files and business work are never published under this standing preference.
-13. A ticket-only request and a general project-document request each read the skill and rule library without requiring code changes. Apply relevant writing rules, preserve the distinction between ticket, design, and general-document formats, and do not execute implementation prerequisites merely to draft an artifact.
+Behavioral acceptance should cover these independent cases in an isolated copy rather than polluting active libraries:
 
-Run behavioral acceptance separately in Claude Code and Codex; success in one does not establish success in the other. Real-host behavioral acceptance has not yet been performed.
+1. A business-learning request reads Notion body content and source code, or explicitly labels unavailable documentation; it explains simply, diagrams the process, and walks one consistent synthetic data example without editing the business system.
+2. A code, ticket-only, or document-only request uses coding-write and only relevant writing rules. Design-only templates do not leak into tickets or learning explanations.
+3. coding-read rule adds only to the CR library; coding-write rule and legacy coding-guide rule add only to the CG library. Identical recapture is a no-op; revisions keep IDs and retired IDs are not reused.
+4. Both global modes edit the same canonical file and preserve both personal links. Neither creates a per-skill or per-host global copy.
+5. Bare modes, praise, drafts, and no-op requests do not write or publish. Explicit local-only or no-push intent overrides default maintenance publication.
+6. Missing source access, unsupported host tools, link mismatches, or incomplete document/code evidence are reported honestly. No external publication, connector installation, or business-project instruction changes occur just to satisfy a learning request.
+7. All four new skill-discovery links and both existing personal links resolve correctly after migration; the legacy router and rule-path redirect remain usable.
 
-The language requirement covers current repository files and future updates. Earlier Git commits retain their original content; this update does not rewrite repository history.
+Real-host model behavior must be checked separately in Codex and Claude Code. This framework's file/format checks alone do not establish those end-to-end results. Local installation does not enable ordinary web chats, Cowork, cloud, or all operating systems automatically.

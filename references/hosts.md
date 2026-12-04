@@ -1,37 +1,37 @@
-# Local Host Adapters
+# Shared Local Host Adapters
 
-## One source and two discovery entries
+## Repository and physical roots
 
-Maintain one `SKILL.md` and references addressed by relative paths. Locate the skill root using the path provided by the current host, resolving symlinks when necessary. Do not guess the write destination from the current coding project's working directory or edit a third-party cache copy.
+This repository is the distribution unit and contains two primary skill directories plus shared maintenance resources. Clone or retain the whole repository; copying a single nested skill directory without its shared references is unsupported.
 
-Mike's local deployment is `/Users/mike/workspace/skills/coding-guide/`. This path identifies his installation; it is not a universal runtime requirement. For other installations, use the confirmed source directory.
+Mike's repository root is `/Users/mike/workspace/skills/coding-guide/`. Primary sources are `skills/coding-read/` and `skills/coding-write/` inside it. These paths describe his local installation, not all machines or cloud environments. Resolve a host-provided skill path to its physical target before resolving `..` links: lexical traversal from a home-directory symlink can otherwise select the wrong shared references. The repository root is two levels above either physical primary skill root.
 
-| Host | User-level discovery entry | Invocation |
-| --- | --- | --- |
-| Claude Code | `~/.claude/skills/coding-guide` | `/coding-guide`, `/coding-guide rule ...`, or `/coding-guide global ...` |
-| Codex CLI / IDE | `~/.agents/skills/coding-guide` | `$coding-guide`, `$coding-guide rule ...`, or `$coding-guide global ...` |
-| Current desktop host | Use the actual skill picker and available tools | Select coding-guide, then enter the task, `rule ...`, or `global ...`; mention `$coding-guide` directly where supported |
+| Host | Discovery entry | Source relative to repository | Invocation |
+| --- | --- | --- | --- |
+| Codex | `~/.agents/skills/coding-read` | `skills/coding-read` | `$coding-read`, `$coding-read rule ...`, `$coding-read global ...` |
+| Codex | `~/.agents/skills/coding-write` | `skills/coding-write` | `$coding-write`, `$coding-write rule ...`, `$coding-write global ...` |
+| Claude Code | `~/.claude/skills/coding-read` | `skills/coding-read` | `/coding-read`, `/coding-read rule ...`, `/coding-read global ...` |
+| Claude Code | `~/.claude/skills/coding-write` | `skills/coding-write` | `/coding-write`, `/coding-write rule ...`, `/coding-write global ...` |
 
-Both discovery entries should be symlinks to the same source. Check existing entries before installation; do not replace another skill. Resolve references from the skill root, not the coding project's current directory.
+Both hosts' entries for a skill must point to the same source. Keep existing `coding-guide` discovery entries pointing to the repository root for the compatibility router; legacy rule/learn calls still target writing rules. Each primary skill's learn mode is an alias for its own rule mode. A desktop picker may offer skill mentions instead of the terminal syntax; use the actual available interface.
+
+Before installing, inspect existing entries and refuse to overwrite unrelated skills. After a move, verify all discovery entries rather than only moving source files. Optional `agents/openai.yaml` files are Codex UI metadata; Claude Code uses the same shared SKILL.md instructions without needing corresponding UI metadata.
 
 ## Shared personal startup instructions
 
-The canonical English personal instruction source is [guidance/global.md](../guidance/global.md) in the skill repository. In Mike's installation, `/Users/mike/.codex/AGENTS.md` links to `/Users/mike/workspace/skills/coding-guide/guidance/global.md`, and `/Users/mike/.claude/CLAUDE.md` links to `/Users/mike/.codex/AGENTS.md`. Both resolve to the same tracked file. These startup entries require coding-guide and its latest rule library to be read for coding, ticket creation or maintenance, and project-document work (including design and general documents), independently of automatic skill matching. No code change is required to trigger this guidance. They are separate from the skill discovery entries above.
+[guidance/global.md](../guidance/global.md) is the single tracked personal startup source. `/Users/mike/.codex/AGENTS.md` links to it, and `/Users/mike/.claude/CLAUDE.md` links to the Codex entry. These personal entries route learning to coding-read and engineering deliverables to coding-write, then require reading the selected skill and its latest rule library. They are distinct from the discovery entries above.
 
-Use [global mode](global.md) to maintain the tracked personal source without breaking either startup link; use [rule mode](learn.md) to maintain the rule library. `learn` remains an alias for `rule`. Both modes commit and push validated updates by default under the user's standing authorization. Do not maintain project startup files or create host-specific copies of shared guidance.
+Both primary skills' global modes maintain this same source. Their rule modes remain isolated. Preserve all entry symlinks and do not create host-specific business logic. Do not maintain business-project startup files. A Codex-home AGENTS.override.md may supersede the expected global file; report it rather than deleting it.
 
-Codex may prefer `AGENTS.override.md` in its home directory. Report a conflicting override rather than silently removing it. These paths describe local Codex and Claude Code; they do not establish web, Cowork, or cloud support.
+## Host capabilities and source access
 
-## Use only capabilities available in the current host
+- **Codex**: Use only file, search, command, connector, or browser capabilities actually available in the current session. Do not require Claude's Skill tool or treat unexpanded Claude placeholders as real values.
+- **Claude Code**: Use its available skill, file, command, connector, and browser capabilities. Do not require Codex-only tools or depend on host-specific argument expansion for shared logic.
+- **Notion**: Prefer an available authorized connector. Otherwise use an available already-authenticated browser or app, respecting that host's computer-use policy. Read actual relevant document bodies; titles and previews do not establish business facts. Do not install a connector, change accounts, send messages, or expand permissions merely because documentation would help. If access or content is incomplete, name the exact coverage gap and keep conclusions appropriately limited.
+- **Other interfaces**: Local source installation does not establish ordinary ChatGPT/Claude web, Cowork, cloud, or all-OS compatibility. Without filesystem access, do not claim a maintenance update was saved. Deliver an unapplied proposal instead.
 
-- **Claude Code**: Use its available skill, file, editing, and command tools. Do not require Codex-only tools or depend on Claude-specific argument expansion in shared business logic.
-- **Codex**: Use file and command tools actually available in the session. Do not require Claude's Skill tool or treat unexpanded Claude placeholders as real paths or arguments.
-- **Other interfaces**: Portable content does not imply portable installation, file access, or execution tools. Do not assume that ordinary web chat, Cowork, or cloud sessions can read local directories. Without shared source access, deliver a proposal through the [learning workflow](learn.md).
+All repository content stays English even when input is Chinese. Explanations follow the user's language. Default commit/push applies to explicitly requested framework maintenance, not ordinary learning or engineering deliverables.
 
-The English-only repository requirement is shared by every host. Translate Chinese requests into English repository content; changing hosts does not create a language exception. Conversational replies can still follow the user's language.
+## Refresh and history
 
-## Refresh and history boundaries
-
-Always reread files before maintaining rules. On an explicit refresh request, reread the entry point and library instead of relying only on an old conversation summary. A valid discovery entry proves the installation path, not that the host loaded or executed the latest version. Invoke the skill again or start a fresh conversation when necessary.
-
-Capture uses only evidence accessible in the current conversation by default. It does not scan other chats. This version stores no session IDs, history import progress, or checkpoints and does not promise automatic learning across conversations.
+Read current skill and rule files at the start of an applicable task and when explicitly refreshed; do not rely only on old summaries. Neither skill scans other conversations or imports history automatically. Initial skill and global-path validation does not prove actual model execution. Check host loading and real task behavior separately in each host, especially after this rename or a long conversation retaining old instructions.

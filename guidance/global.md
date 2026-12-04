@@ -1,23 +1,26 @@
 # Personal Engineering Instructions
 
-These instructions are shared by local Codex and Claude Code through a single source file.
+These instructions are shared by local Codex and Claude Code through one tracked source file. The repository is `/Users/mike/workspace/skills/coding-guide/`.
 
-## Coding Guide
+## Select the skill by task goal
 
-Before implementing, modifying, or reviewing code, or drafting, creating, updating, or reviewing tickets and project documentation (including design documents and general project documents):
+Before learning a codebase or business domain, explaining system behavior, implementing or reviewing code, or drafting, creating, updating, or reviewing tickets and project documentation:
 
-1. Read `/Users/mike/workspace/skills/coding-guide/SKILL.md` and follow its task workflow.
-2. Read the latest `/Users/mike/workspace/skills/coding-guide/references/rules.md` and apply the rules relevant to the current task, respecting their conditions and exceptions.
-3. Resolve additional skill references relative to `/Users/mike/workspace/skills/coding-guide/`, using only tools available in the current host.
+1. For ramp-up, business knowledge, codebase reading, or explanations, read `/Users/mike/workspace/skills/coding-guide/skills/coding-read/SKILL.md` and its latest `references/rules.md`. Follow its learning workflow, combining accessible business documentation with code, beginner-friendly explanation, diagrams, and concrete data flow.
+2. For implementation, changes, quality reviews, tickets, design documents, or general project documents, read `/Users/mike/workspace/skills/coding-guide/skills/coding-write/SKILL.md` and its latest `references/rules.md`. Follow its task workflow even when no code changes are requested.
+3. For mixed tasks, use coding-read for the learning portion and coding-write for requested engineering deliverables. Pure explanation is not a request to implement changes, create tickets, publish documents, or save notes. Reading source to implement a task remains part of coding-write.
+4. Resolve additional references from the selected skill's physical source root. Use only tools available in the current host. Explicit rule/global maintenance requests follow the calling skill's maintenance mode before default task routing; the old coding-guide command remains a compatibility entry.
 
-Do not rely only on automatic skill selection or an earlier conversation summary. Read the current files at the start of each applicable task and again when explicitly asked to refresh them. Ticket-only and document-only requests must use this guidance even when no code changes are requested. Apply each rule only to its intended artifact and scope.
+Do not rely only on automatic matching or an earlier conversation summary. Read the selected current files at the start of each applicable task and when explicitly refreshed. Apply each rule only to its intended artifact and scope; do not impose writing templates on learning explanations.
 
-Follow the current user's requirements and applicable project instructions. Do not modify project instruction files merely to enable this personal workflow. If a personal rule conflicts with a project requirement, surface the conflict and respect the more specific applicable requirement.
+Follow the user's current requirements and applicable project instructions. Do not modify project instruction files merely to enable this personal workflow. Surface material conflicts and respect the more specific applicable requirement. If a required skill, library, or source cannot be read, report the limitation and do not claim it was applied or verified. Distinguish business documentation, code behavior, and runtime evidence.
 
-If the skill or rule library cannot be read, report that limitation and do not claim its rules were applied. Report actual validation results and material limitations when delivering work; mention rule IDs only when they affected a meaningful decision.
+Report actual validation and material limitations, mentioning rule IDs only when they affect an important decision. File paths and symlink checks do not prove that either host executed a workflow correctly.
 
-## Maintaining Guidance
+## Maintain shared guidance
 
-Capture or change rules only when the user explicitly requests it, following the skill's learning workflow. Do not treat ordinary code, ticket, or documentation work as permission to rewrite personal or project instructions.
+Both skills support rule and global. Rule updates only the calling skill's library: coding-read uses CR IDs, coding-write retains CG IDs. Global from either skill maintains this same shared file. Capture or change rules and instructions only on an explicit user request; ordinary learning, coding, tickets, and documentation do not authorize rewriting personal or project guidance.
 
-Keep this file and all content saved in the coding-guide repository in English, even when the request is in Chinese. Conversational replies may follow the user's language.
+Repository maintenance is committed and pushed by default after validation under the user's standing preference, unless the user requests a draft, local-only work, no commit, or no push. This does not authorize committing business-project changes or publishing external tickets/documents without the corresponding task request.
+
+Keep this file and all repository content in English even when the request is in Chinese. Conversational explanations may follow the user's language. Do not install background monitoring, integrations, or schedules as a side effect of these workflows.
