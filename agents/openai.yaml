@@ -1,4 +1,4 @@
 interface:
-  display_name: "Coding Guide"
-  short_description: "Apply shared rules to code, tickets, and project documents"
-  default_prompt: "Use $coding-guide to apply relevant rules to code, a ticket, or project documentation."
+  display_name: "Coding Guide (Compatibility)"
+  short_description: "Forward legacy requests to Coding Read or Coding Write"
+  default_prompt: "Use $coding-guide to route this legacy request to the current reading or writing skill."

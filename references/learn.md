@@ -1,48 +1,52 @@
-# Rule Mode: Capture and Maintain Lessons
+# Shared Rule Maintenance and Publication
+
+## Select the rule library before editing
+
+Both primary skills support `rule` and its `learn` alias, but each owns a separate canonical library:
+
+| Calling skill | Canonical library relative to repository root | ID namespace |
+| --- | --- | --- |
+| coding-read | `skills/coding-read/references/rules.md` | `CR-` |
+| coding-write | `skills/coding-write/references/rules.md` | `CG-`, retained for compatibility |
+| coding-guide compatibility entry | coding-write library | `CG-` |
+
+Resolve the calling skill's physical source root using [host adapters](hosts.md); shared references live outside each skill directory but inside this same repository. Do not infer the target from the business project's current working directory. Do not write to the legacy [rules.md](rules.md) redirect, duplicate a rule into both libraries, or apply one skill's rule namespace to the other. If a lesson belongs to the other skill or its destination is ambiguous, explain the distinction and clarify before editing a different library. Reading and writing libraries can refer to each other without sharing mutable copies.
 
 ## Recognize intent
 
-Use this workflow for `rule` and the backward-compatible `learn` alias. Both maintain only [rules.md](rules.md). Examples include `rule add ...`, `rule capture the lesson we just discussed`, `rule update CG-001 ...`, `rule merge CG-001 and CG-002`, and `rule remove CG-001`. Accept equivalent natural-language requests. An explicit edit intent is required for removal or merging; do not infer it from a request to inspect rules.
+Support explicit additions, revisions, merges, and removals, such as `rule add ...`, `rule update CR-001 ...`, or `rule remove CG-001` within the selected library. Equivalent natural-language requests are valid. A reference to an ID from the other library does not authorize moving or renumbering it. Existing writing rule IDs and content survive the skill rename.
 
-Bare `rule` or `learn`, and `rule list` or `rule show`, display active rules without writing; report an empty library honestly. `rule show CG-001` displays the matching active rule or retired record without creating a missing ID. Viewing or listing does not allocate IDs, create files, commit, or push. Other read-only requests and requests for proposals also remain read-only.
+Bare `rule`, `learn`, `rule list`, or `rule show` displays the selected library without writing. `rule show <ID>` displays the active rule or retired record, or reports that it does not exist. Viewing does not allocate IDs, create files, commit, or push. Requests for research, suggestions, drafts, or discussion remain read-only. Praise alone is not a capture request.
 
-Requests can be in any language. An explicit update request authorizes the corresponding file edit within existing permissions; do not ask for redundant confirmation. Research, advice, drafts, and discussion requests do not authorize writing. Use the [global workflow](global.md) only for an explicit request targeting personal startup instructions; never silently promote a coding lesson into a global instruction or write it to both destinations.
+A request explicitly targeting personal startup instructions uses [global mode](global.md), which has one shared destination regardless of the calling skill. Do not automatically promote a lesson into global instructions or edit project instruction files.
 
-If several lessons are plausible and the user has not identified one, ask a short clarification instead of guessing. Missing reproduction or validation evidence need not block capture, but mark the lesson as pending validation rather than claiming it is established.
+## Repository-wide conventions
 
-## Workflow
+All saved repository content must be English, including titles, examples, evidence summaries, metadata, comments, filenames, and commit messages. Accept input in any language and translate or paraphrase it before saving. Do not copy Chinese quotations, raw transcripts, secrets, personal data, or proprietary business code into the repository. User-facing explanations and artifacts outside this repository follow the user's requested language.
 
-1. **Read current state**: Locate the shared source using [host adapters](hosts.md). Read the latest [rule library](rules.md), existing edits, and repository status. Do not overwrite or commit unrelated changes.
-2. **Extract the lesson in English**: Use only the user-selected material and accessible evidence to identify the problem, applicability, action, and meaningful exceptions. Translate or paraphrase non-English input before writing any repository content, including examples and source summaries. Do not retain Chinese quotations or raw dialogue. A temporarily successful fix does not establish a root cause; do not generalize a project exception into a universal rule.
-3. **Check scope**: Put reusable lessons in the library and label personal choices as preferences. Do not generalize project commands, architecture, or business constraints into personal cross-project requirements. Explain when an item is project-only; do not edit, create, or link any project instruction file through this skill.
-4. **Check duplicates and conflicts**: Compare meaning across the entire library. Merge useful new information into an existing lesson; make no change if nothing new is added. Preserve the ID for a revision. Clarify unresolved conflicts in the same scope; document boundaries when the scopes differ.
-5. **Make a minimal update**: Follow ID allocation conventions. Record retired IDs for merges and removals. Replace "None yet." when adding the first entry, preserving maintenance conventions. Different wording alone does not justify a new rule.
-6. **Verify and deliver**: Reread the target immediately before writing and compare it with the version used to prepare the edit. Reconcile concurrent updates and reallocate new IDs if necessary; stop if changes cannot be separated safely. After writing, inspect the diff, IDs, links, and English wording. Run `python3 scripts/check_language.py` from the skill root. Fix any violations, then follow the default commit-and-push workflow below unless the user opted out. Report the update, validation status, commit, and push outcome.
+Within the selected library, use stable IDs. Allocate one above the largest ID actually assigned in active or retired records, ignoring illustrative IDs in instructions. Reading begins at `CR-001`; writing retains `CG-001` and continues that sequence. Revisions retain IDs. Merges or removals record the retired ID and target or reason; never reuse it. Deleting current text does not erase Git history.
 
-Rereading reduces accidental overwrites but does not provide file locking or atomic updates across processes. Capture sequentially when both hosts are active. If a race cannot be ruled out, deliver an unapplied proposal instead of risking an overwrite.
+Each rule records type (engineering lesson or personal preference), applicability, action, meaningful exceptions, validation method and status, and concise evidence with capture date. Short rules can combine fields. Distinguish verified findings from assumptions and pending real-task validation. A successful workaround does not establish a root cause.
 
-## Rule format
+## Update workflow
 
-Preserve the following information; concise rules may combine fields rather than expanding into long documents. All values must be English:
+1. **Read current state**: Read the calling skill, its latest rule library, and relevant existing edits. Inspect repository status and identify unrelated changes before planning an update.
+2. **Extract and scope**: Use the user-selected discussion and accessible evidence to write an English rule. Ask only when the intended lesson or scope is materially unclear. Do not generalize a project-only command, architecture decision, or business constraint into a universal rule. Explain project-only scope without editing the business project's instruction files.
+3. **Deduplicate and reconcile**: Compare meaning across the selected library. Merge new evidence into an existing rule when appropriate; identical recapture is a no-op. Clarify unresolved same-scope conflicts; preserve distinct applicability when both statements can hold.
+4. **Apply minimally**: Reread the target immediately before writing and reconcile any concurrent edits, including new IDs. Stop if edits cannot be separated safely. Preserve unrelated changes, active rules, and retired records. The reread check reduces accidental overwrites but does not provide file locking; serialize captures across hosts.
+5. **Validate**: Inspect the diff, IDs, rule scope, English wording, and references. Run `python3 scripts/check_language.py` from the repository root. For structural changes, validate all affected skill entry points and shared references; verify both hosts' discovery entries and personal links when installation changes. Never claim a host end-to-end test from format or path checks alone.
+6. **Publish and report**: Follow the default Git workflow below unless the user opts out. Report the changed library, rule IDs, actual validation status, commit, and push outcome.
 
-- `CG-ID: Title`
-- **Type**: Engineering lesson or personal preference.
-- **Applicability**: The concrete situation that triggers this decision.
-- **Action**: An actionable decision or procedure.
-- **Exceptions**: Include only when meaningful.
-- **Validation**: A check or example distinguishing correct from incorrect behavior; label it verified or pending.
-- **Evidence**: Short problem background and capture date. Do not invent sources, test results, or root causes.
+When source access or write permission is unavailable, deliver an English unapplied proposal naming the intended library. Applying it later still requires fresh reads, duplicate checks, and final ID allocation. Do not claim that a temporary file, web memory, or proposal was saved to shared source.
 
 ## Git and permissions
 
-The user's standing preference, established on 2026-12-03, authorizes committing and pushing coding-guide maintenance updates by default after validation. This covers `rule`, its `learn` alias, `global`, and explicit skill maintenance. Do not ask again for each update. A current request for a draft, local-only edits, no commit, or no push takes precedence; honor commit-only requests without pushing. Read-only operations and updates with no new changes do not create empty commits or publish unrelated pending work. This default is scoped to coding-guide maintenance, not business-project code.
+The user's standing preference authorizes committing and pushing maintenance changes to either skill, its rules, shared global guidance, and this framework after validation. No repeated publication confirmation is needed. A request for a draft, local-only work, no commit, or no push overrides the default; honor commit-only requests without pushing. Read-only learning, ordinary engineering deliverables, viewing commands, and no-op captures do not create empty commits or publish unrelated pending work. This authorization does not extend to business repositories or external ticket/document creation.
 
-After validation, review staged and unstaged changes and commit only the authorized update, using an English commit message. Preserve unrelated edits and their staging; do not use blanket staging. If unrelated changes cannot be separated safely, keep the update local and explain. Do not bundle other pending changes unless they are part of the user's authorized batch.
+Review staged and unstaged changes and include only the authorized update, with English commit messages. Preserve unrelated edits and staging; do not use blanket staging or publish unrelated outgoing commits. If changes cannot be safely separated, keep the update local and explain.
 
-Push to the existing verified upstream for the current branch. In this installation the intended destination is `origin` at `https://github.com/mikeflex-eng/coding-guide.git`, branch `main`. Verify it before publishing rather than inventing a remote or branch. Check that outgoing commits do not include unrelated work. A missing or unexpected upstream requires clarification; do not change remotes or force-push. On a push conflict, read remote changes and reconcile permitted content without discarding local work or rewriting published commits. If a retry still fails, report the local commit and pending push instead of looping or claiming success. Authentication and filesystem permissions still use the current host's approval mechanism.
+The existing authorized remote is `https://github.com/mikeflex-eng/coding-guide.git`, normally `origin/main`. Verify the current branch, upstream, and outgoing commits before publication. Follow an explicit branch-and-merge request when present; publish the completed result to the requested destination. Do not invent or change remotes, force-push, discard local work, or rewrite published commits. For a push conflict, read remote changes and reconcile permitted content; if a retry still fails, report the local commit and pending push instead of looping or claiming success. Authentication and filesystem writes use the current host's permission mechanism.
 
-Verify the push result and report the commit ID and destination. Distinguish saved-but-uncommitted, committed-but-unpushed, and pushed states when anything fails.
+The [global source](../guidance/global.md) is tracked in this same repository. Either skill's global update follows this publication workflow. Personal startup symlinks and skill discovery symlinks are installation entries, not extra copies to commit. Do not add unrelated home-directory files.
 
-The shared personal startup source is [guidance/global.md](../guidance/global.md), tracked in this repository alongside the rule library. A validated `global` update therefore follows the same default commit-and-push workflow as a `rule` update. Preserve the local Codex and Claude symlinks; they are installation entries, not separate copies to commit. If a host still resolves to an older external source, report the installation mismatch instead of editing it and falsely claiming a Git backup. Do not move, mirror, or publish unrelated personal files.
-
-When the host cannot access or write shared source, clearly label the result an unapplied update proposal. Write the proposal in English so it can be saved directly; include applicability and evidence. Applying it locally still requires reading the latest library, checking duplicates, and assigning the final ID. Never claim that a temporary file, web memory, or proposal was saved to shared source.
+Verify publication and distinguish saved-but-uncommitted, committed-but-unpushed, and pushed states. Keep installation and actual host execution claims separate.
