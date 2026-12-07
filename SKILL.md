@@ -54,16 +54,16 @@ Use targeted existing tests, a focused reproduction, or static tracing to resolv
 
 ## Suggest review comments in the conversation
 
-Output actionable draft review comments ordered by impact, ready for the user to inspect and copy. Do not publish them or use tools that attach them to the PR. For each suggested comment include:
+Output only P0, P1, and P2 actionable draft review comments ordered by impact, ready for the user to inspect and copy. Omit P3, P4, and equivalent lower-priority issues, including from suggested questions and scope notes. Do not inflate severity to include a lower-priority issue. Do not publish comments or use tools that attach them to the PR. For each suggested comment include:
 
-- A concise severity and title. Use repository conventions when present; otherwise P0 for an immediate widespread critical failure, P1 for a serious issue to fix before merge, P2 for a material ordinary defect, and P3 for a lower-impact actionable defect. Tie severity to the demonstrated conditions and impact.
+- A concise severity and title. Use P0 for an immediate widespread critical failure, P1 for a serious issue to fix before merge, and P2 for a material ordinary defect. Map repository severity conventions to these levels when needed, preserving the demonstrated conditions and impact and excluding anything below P2.
 - The smallest useful current file/line location, preferably in the changed diff, plus a link when supported. Never fabricate diff positions or attach an issue to an unrelated changed line.
 - The triggering scenario, why the current code fails, the user/system consequence, and the supporting source, test, or reproduction. Suggest the smallest useful correction direction without implementing it.
 - Identify the affected existing API or business flow when applicable. Make the comment understandable to a PR author who has not read this conversation.
 
 Exclude cosmetic preferences, speculative chains of failures, duplicate comments, and broad refactors without demonstrated impact. A material business or monitoring uncertainty may be phrased as a suggested review question with its evidence and consequence; do not label an unanswered question as a confirmed defect.
 
-Keep the response focused on comment suggestions. Do not append a general review report, checklist, merge recommendation, or a recap of existing comments. A short scope note may identify the reviewed revision and material verification limits so the suggestions do not imply unsupported coverage. If no additional actionable comments are supported, say so without inventing suggestions or implying the change is proven safe.
+Keep the response focused on comment suggestions. Do not append a general review report, checklist, merge recommendation, or a recap of existing comments. A short scope note may identify the reviewed revision and material verification limits so the suggestions do not imply unsupported coverage. If no additional P0-P2 comments are supported, say so without inventing suggestions or implying the change is proven safe.
 
 If the PR head advances during review, identify which revision was reviewed and the unreviewed changes. Reconcile the new diff, comment locations, and relevant feedback when feasible before finalizing suggestions; otherwise limit them to the inspected revision. A bot's earlier approval does not cover later changes.
 
