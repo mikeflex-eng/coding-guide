@@ -92,6 +92,15 @@ Update this file only through an explicitly requested capture or maintenance ope
 - **Validation**: Pending live document validation. New Notion document content and titles are English, including translated Linear-derived titles where needed; authorized edits are English and remaining non-English source content is disclosed. Obsidian language is governed independently, not forced to English by this rule.
 - **Evidence**: Explicit user instruction captured on 2026-12-04: all documents written to Notion must be English; documents written to Obsidian have no such requirement.
 
+### CG-007: Test in a lower environment before creating a PR and save the report in the project design document
+
+- **Type**: Personal preference; pre-PR validation requirement.
+- **Applicability**: Before creating any pull request, including a draft PR.
+- **Action**: Follow the [pre-PR validation workflow](pre-pr-validation.md). Identify the project's designated lower environment and run the relevant tests against the proposed changes there before creating the PR. Verify the tested commit or build; local tests, mocks, and CI checks alone do not replace lower-environment testing. Save the actual Test Report in the corresponding project's design document, covering environment, tested revision, execution date, scenarios, actual results, supporting evidence, and remaining limitations. Read back the saved report before PR creation. Do not put the report in the PR description or duplicate it in PR comments; an ordinary link to the design document is sufficient if a reference is useful. Rerun affected tests and update the design-document report when subsequent changes invalidate the evidence.
+- **Exceptions**: Do not silently bypass the requirement when the environment, deployment, tests, or design-document access is unavailable. Report the blocker and pause PR creation. Resolve a missing or ambiguous design document with the user rather than inventing a destination or substituting the PR body. If deployment requires a PR first, explain the dependency conflict and obtain explicit direction before proceeding. Draft PRs are not an automatic exception.
+- **Validation**: Pending real-task validation. Relevant lower-environment tests passed for the identified revision, and the actual report was saved and verified in the correct project design document before the PR was created. Planned, pending, failed, or unexecuted tests are not reported as passing. No test report is copied into the PR description or comments.
+- **Evidence**: User-approved requirement captured on 2026-12-07: testing in a lower environment is required before creating a PR; save the test report in the project's design document instead of the PR description. No lower-environment tests, design-document updates, or PR creation occurred during rule capture.
+
 ## Retired IDs
 
 None yet.

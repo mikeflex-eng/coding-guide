@@ -61,6 +61,8 @@ These are skill-interpreted arguments, not new built-in platform commands. No ma
 
 ## Project document delivery
 
+Before creating a PR, including a draft PR, coding-write requires relevant lower-environment testing to pass and the actual Test Report to be saved and verified in the corresponding project's design document. The report belongs in that document, not the PR description or comments; a normal design-document link may be used as a reference. Missing environment access or a missing/inaccessible design document blocks PR creation. See [CG-007's workflow](skills/coding-write/references/pre-pr-validation.md). This requirement does not run business-environment tests merely to maintain this skill without creating a PR.
+
 Coding-write defaults project documentation, including design and general project documents, to a new Notion child page under the Projects destination configured in [skills/coding-write/config.json](skills/coding-write/config.json). The title is the actual Linear issue identifier plus its title, such as `SET-123 create service`. The requested hierarchy is Projects containing the new page, like the user's project1 example. See the [document workflow](skills/coding-write/references/project-documents.md) and CG-005 for lookup, read-back verification, retry behavior, and explicit overrides.
 
 Draft-only requests and explicit destinations take precedence. Code-only and ticket-only tasks do not create Notion pages. The destination is configured, but the live Projects/project1 hierarchy and actual page creation remain unverified until available authorized Notion/Linear access can be used; configuration success alone is not a successful document save.

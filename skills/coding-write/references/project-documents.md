@@ -6,6 +6,8 @@ Read `project_documents` in [config.json](../config.json) freshly before creatin
 
 A request to create or save project documentation, including design and general project documents, uses this default destination without asking the user to choose a location again. Explicit destinations and draft-only, chat-only, or local-only instructions take precedence. A code-only task, a ticket-only task, a learning explanation, or maintaining this skill does not by itself request a new Notion page.
 
+When preparing a PR, CG-007 additionally requires saving the executed lower-environment test report in the corresponding project's design document before PR creation. Follow the [pre-PR validation workflow](pre-pr-validation.md), update the verified existing document, and do not create a duplicate page or put the report in the PR description. This report requirement is distinct from merely drafting a How to Test plan.
+
 ## Prepare the title and document
 
 1. Identify the actual related Linear issue from the user's request or verified current task context. Obtain its identifier and full title from the issue itself through available authorized tools, or use an unambiguous identifier and exact title the user supplied. If only an identifier is given, retrieve its title rather than inventing one. If the issue is missing or ambiguous and the title cannot be established, ask for the relevant issue information before publishing; do not create a Linear issue just to name the document.
