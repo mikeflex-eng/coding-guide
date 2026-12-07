@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Review PR business risks beyond existing bot feedback"
+  default_prompt: "Use $code-review to review this PR, verify existing Codex feedback, and report additional evidence-backed risks."
