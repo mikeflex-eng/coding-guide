@@ -7,5 +7,12 @@
     "placement": "direct-child-page",
     "reference_child_title": "project1",
     "title_template": "{issue_identifier} {issue_title}"
+  },
+  "test_reports": {
+    "default_provider": "notion",
+    "language": "en",
+    "parent": "project-design-document",
+    "placement": "direct-child-page",
+    "title_template": "Test Report - {tested_revision}"
   }
 }

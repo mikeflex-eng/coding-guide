@@ -1,6 +1,6 @@
 ---
 name: coding-write
-description: Implement, modify, or review code and create, update, or review tickets and project documentation, including design and general documents, using personal engineering rules. Use rule for writing-specific lessons and global for shared personal instructions. Shared by local Codex and Claude Code.
+description: Develop features through Before Design discussion, Notion Design, minimal complete Implementation, and After Implementation testing with a Notion test-report child page. Also apply relevant rules to code reviews, tickets, and project documentation. Use rule for writing lessons and global for shared personal instructions. Shared by local Codex and Claude Code.
 ---
 
 # Coding Write
@@ -18,12 +18,22 @@ Treat mode words as leading arguments or explicit maintenance intent, not incide
 
 ## Task workflow
 
-1. Identify the requested artifact: code, ticket, design document, or other project document. Select applicable rules using the task, project conventions, source material, and relevant implementation. Respect every rule's applicability and exceptions; leave unrelated rules out of the task.
-2. Apply rules before drafting or changing the artifact. Ticket rules apply to ticket-only tasks and document rules to document-only tasks. Do not impose a design-document section set on a ticket or every general document. Follow the user's chosen template and rule-specific exceptions. Surface material conflicts or missing assumptions without silently rewriting the library.
-   For project-document creation or saving, also read the [destination and naming workflow](references/project-documents.md) and [configuration](config.json). By default, create a new Notion child page under the configured Projects parent and title it from the related Linear issue. Explicit draft-only or destination instructions override this default; code-only and ticket-only tasks do not create pages automatically.
-3. Validate the requested outcome. For code, reuse appropriate project checks and add tests when they meaningfully verify behavior or risk. For tickets and documents, check scope, applicable writing rules, required sections, evidence, and unresolved facts. Do not execute implementation prerequisites or code tests merely to draft an artifact; do not represent proposed work as implemented or verified.
-   Before creating any PR, including a draft PR, apply CG-007 and the [pre-PR validation workflow](references/pre-pr-validation.md): complete the relevant lower-environment tests and save the actual Test Report in the project's design document. Keep the report out of the PR description. Do not create the PR while testing or report persistence is blocked.
-4. Report the result, actual validation, and material limitations. Mention rule IDs when they affected important decisions, without reciting the entire library. An external ticket or document action needs authorization from the user's actual task and available host tools; skill selection alone grants no publication permission.
+Read the latest [writing rules](references/rules.md), identify the task goal, and select applicable rules and project conventions. Full feature development, including new functionality and material behavior changes, uses the [four-stage lifecycle](references/feature-lifecycle.md) by default:
+
+| Stage | Required outcome |
+| --- | --- |
+| Before Design | Read current code and relevant Notion business documents; discuss requirements, interfaces, SQL, monitoring, logging, performance, business logic, and material alternatives before settling the design. |
+| Design | Write or update the project design in Notion using CG-004 through CG-006. Keep the specification and implementation tasks in that document; review the concrete design with the user before dependent implementation. |
+| Implementation | Implement the agreed design, preserving all applicable rules. Use CG-009's reuse-first, minimal-complete-change principles without removing required behavior or safeguards. |
+| After Implementation | Perform the existing required checks and lower-environment testing. Deliver the actual report as a separate Notion child page of the project's design page, under CG-007. |
+
+The [document workflow](references/project-documents.md), [test-report workflow](references/pre-pr-validation.md), and [configuration](config.json) define the two page levels: Projects contains the design page; the design page contains Test Report pages. Do not embed the execution report in the design body or put it in the PR description/comments. Before creating any PR, including a draft, lower-environment tests must pass and the report child must be saved and verified.
+
+Reuse already established requirements and an existing approved design; do not restart discussion or create duplicate pages merely to satisfy stage labels. Keep ticket-only, document-only, review-only, pure consultation, narrowly scoped mechanical changes, and explicit stage-only requests within their actual scope. They do not automatically authorize an entire feature implementation. A full feature request now includes design and report artifacts by default; a code-only mechanical edit does not create them automatically. The universal pre-PR requirement still applies if a PR is requested, regardless of task size.
+
+For tickets and standalone documents, check applicable writing rules, scope, required sections, evidence, and unresolved facts. Do not impose a design template on tickets or every general document, run implementation tests merely to draft a plan, or claim proposed work was implemented. Surface material conflicts or missing decisions without inventing them.
+
+Report the stage reached, deliverable links, actual validation, and material limits; never equate implementation with verified delivery. Read-only consultation or maintenance of this skill does not itself create live project pages, deploy code, or run business-environment tests. Use available authorized tools for a real feature task; an unreachable service is a coverage or delivery blocker, not proof that a save succeeded.
 
 If the library is empty, perform the task normally without inventing accumulated lessons. Ordinary deliverables do not authorize maintaining project instruction files, capturing new rules, or committing business-project changes under this skill's maintenance policy.
 

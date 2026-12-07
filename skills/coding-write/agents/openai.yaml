@@ -1,4 +1,4 @@
 interface:
   display_name: "Coding Write"
-  short_description: "Apply engineering rules to code, tickets, and documents"
-  default_prompt: "Use $coding-write to apply relevant rules to this code, ticket, or project document."
+  short_description: "Discuss, design, implement, and verify feature delivery"
+  default_prompt: "Use $coding-write to develop this feature through discussion, Notion design, implementation, and tested delivery."

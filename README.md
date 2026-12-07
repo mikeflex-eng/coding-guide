@@ -3,7 +3,7 @@
 Two complementary personal skills in one repository, shared by local Codex and Claude Code:
 
 - **coding-read**: Understand business logic and a codebase using actual Notion documents, source evidence, plain-language teaching, flowcharts, and concrete data-flow examples. Ordinary learning is read-only.
-- **coding-write**: Implement or review code and create or revise tickets, design documents, and general project documentation using engineering and writing rules.
+- **coding-write**: Develop features through Before Design, Design, Implementation, and After Implementation, preserving engineering rules and delivering English Notion design and child test-report pages. Standalone code reviews, tickets, and documents retain their own scope.
 
 The GitHub repository remains [mikeflex-eng/coding-guide](https://github.com/mikeflex-eng/coding-guide), and the local repository remains `/Users/mike/workspace/skills/coding-guide/`. The root coding-guide skill is a compatibility router, not another independent implementation.
 
@@ -43,7 +43,7 @@ Both skills support both modes:
 | learn | Alias for this skill's rule mode | Alias for this skill's rule mode |
 | global | Maintain guidance/global.md | Maintain the same guidance/global.md |
 
-Bare rule, learn, or global displays content without writing. Explicit additions, edits, merges, and removals update only the selected destination. Do not automatically copy lessons across libraries or promote them to global. Existing writing rules CG-001 through CG-004 are retained unchanged. The initial reading rules are CR-001 (business/Notion/code evidence), CR-002 (beginner-oriented teaching), CR-003 (flowcharts), and CR-004 (concrete data-flow examples).
+Bare rule, learn, or global displays content without writing. Explicit additions, edits, merges, and removals update only the selected destination. Do not automatically copy lessons across libraries or promote them to global. Existing writing IDs are preserved; CG-004 and CG-005 now include the requested feature Design stage, and CG-007 now stores reports as design-page children. CG-008 defines the stages and CG-009 the minimal complete implementation principles. The initial reading rules are CR-001 (business/Notion/code evidence), CR-002 (beginner-oriented teaching), CR-003 (flowcharts), and CR-004 (concrete data-flow examples).
 
 ## Usage
 
@@ -59,13 +59,36 @@ Bare rule, learn, or global displays content without writing. Explicit additions
 
 These are skill-interpreted arguments, not new built-in platform commands. No maintenance command is needed to apply existing rules. Legacy coding-guide rule and learn requests route to coding-write; legacy global uses the same shared destination. Explicit legacy learning requests route to coding-read. A long-running conversation may need a fresh invocation or file refresh after migration.
 
-## Project document delivery
+## Feature lifecycle
 
-Before creating a PR, including a draft PR, coding-write requires relevant lower-environment testing to pass and the actual Test Report to be saved and verified in the corresponding project's design document. The report belongs in that document, not the PR description or comments; a normal design-document link may be used as a reference. Missing environment access or a missing/inaccessible design document blocks PR creation. See [CG-007's workflow](skills/coding-write/references/pre-pr-validation.md). This requirement does not run business-environment tests merely to maintain this skill without creating a PR.
+Full feature requests use [four stages](skills/coding-write/references/feature-lifecycle.md) by default, even if the user does not separately request a design document:
 
-Coding-write defaults project documentation, including design and general project documents, to a new Notion child page under the Projects destination configured in [skills/coding-write/config.json](skills/coding-write/config.json). The title is the actual Linear issue identifier plus its title, such as `SET-123 create service`. The requested hierarchy is Projects containing the new page, like the user's project1 example. See the [document workflow](skills/coding-write/references/project-documents.md) and CG-005 for lookup, read-back verification, retry behavior, and explicit overrides.
+| Stage | Work and completion evidence |
+| --- | --- |
+| Before Design | Read code and actual related Notion business documents; discuss business goals, interfaces, SQL, monitoring, logs, performance, validation, and material alternatives. Resolve consequential unknowns rather than asking a fixed questionnaire. |
+| Design | Write or update the English Notion design with the existing required section set, expected behavior, acceptance conditions, and implementation tasks. Review the concrete design before dependent implementation, reusing prior approval when already established. |
+| Implementation | Preserve all applicable rules, reuse existing project capabilities first, and make a small complete change without speculative machinery or weakened safeguards. Test meaningful behavior incrementally. |
+| After Implementation | Run the existing required tests, including lower-environment validation, and deliver actual evidence as an English Notion Test Report child of the design. Verify the saved page and report real remaining limits. |
 
-Draft-only requests and explicit destinations take precedence. Code-only and ticket-only tasks do not create Notion pages. The destination is configured, but the live Projects/project1 hierarchy and actual page creation remain unverified until available authorized Notion/Linear access can be used; configuration success alone is not a successful document save.
+An existing approved design or settled requirement is reused, not rediscovered. Standalone tickets, documents, reviews, consultation, mechanical edits, and explicit stage-only requests do not automatically authorize the full lifecycle. Required pre-PR validation still applies to any requested PR. Framework maintenance itself does not create live feature pages or run business-environment tests.
+
+The workflow selectively adapts [Superpowers brainstorming](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md) and [Ponytail implementation principles](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail/SKILL.md). It does not install their plugins, hooks, visual servers, dashboards, mandatory subagents, or separate repository-local plan files.
+
+## Project documents and report hierarchy
+
+Use [configuration](skills/coding-write/config.json) and the [document workflow](skills/coding-write/references/project-documents.md) for this hierarchy:
+
+```text
+Projects
+  SET-123 create service          (design page)
+    Test Report - tested-revision (execution report child)
+```
+
+The design title is the actual Linear identifier plus its English title or faithful translation. Keep specification, task breakdown, implementation plan, and How to Test in the design, rather than automatically creating separate spec/task/implementation documents. Keep actual test execution reports in child pages. Reuse the identified feature design and recover same-request creations before retrying; preserve prior runs and user edits.
+
+Before any PR, including a draft, relevant lower-environment checks must pass and the actual child report must be saved and verified under the correct design. No inline design section, PR description/comment, local draft, or empty page substitutes for that child. A normal reference link to the design/report is allowed. Missing environment or Notion access blocks PR creation and a claim of fully validated delivery. See [CG-007's report workflow](skills/coding-write/references/pre-pr-validation.md).
+
+Explicit destinations or draft-only/local-only instructions take precedence, with incomplete publication/validation clearly reported rather than implied complete. The configured Projects/project1 example and real page creation still need live Notion validation; source/configuration checks alone do not prove remote persistence.
 
 ## Local installation
 
@@ -107,5 +130,8 @@ Behavioral acceptance should cover these independent cases in an isolated copy r
 5. Bare modes, praise, drafts, and no-op requests do not write or publish. Explicit local-only or no-push intent overrides default maintenance publication.
 6. Missing source access, unsupported host tools, link mismatches, or incomplete document/code evidence are reported honestly. No external publication, connector installation, or business-project instruction changes occur just to satisfy a learning request.
 7. All four new skill-discovery links and both existing personal links resolve correctly after migration; the legacy router and rule-path redirect remain usable.
+8. A full feature request receives grounded discussion, a Notion design, implementation, and tested delivery; reuse a previously reviewed design without asking for the same approval again. Spec and tasks remain in the design unless separate artifacts are requested.
+9. Implementation reuses appropriate existing code and preserves all required behavior, meaningful validation, and safeguards; minimum line count does not justify incomplete work or missing tests.
+10. A report is saved directly under the actual design-page ID, not under Projects or inside the design body. Verify its parent, content, tested revision, and URL; failed checks can be recorded but do not permit PR creation or a fully validated delivery claim.
 
 Real-host model behavior must be checked separately in Codex and Claude Code. This framework's file/format checks alone do not establish those end-to-end results. Local installation does not enable ordinary web chats, Cowork, cloud, or all operating systems automatically.
