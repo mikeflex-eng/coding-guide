@@ -68,13 +68,15 @@ Full feature requests use [four stages](skills/coding-write/references/feature-l
 | Before Design | Read code and actual related Notion business documents; discuss business goals, interfaces, SQL, monitoring, logs, performance, validation, and material alternatives. Resolve consequential unknowns rather than asking a fixed questionnaire. |
 | Design | Write or update the English Notion design with the existing required section set, expected behavior, acceptance conditions, and implementation tasks. Review the concrete design before dependent implementation, reusing prior approval when already established. |
 | Implementation | Preserve all applicable rules, reuse existing project capabilities first, and make a small complete change without speculative machinery or weakened safeguards. Test meaningful behavior incrementally. |
-| After Implementation | Run the existing required tests, including lower-environment validation, and deliver actual evidence as an English Notion Test Report child of the design. Verify the saved page and report real remaining limits. |
+| After Implementation | Evaluate dev coverage first. If sufficient, deploy the proposed revision to dev and test there. Otherwise, explain the gap and proposed environment, obtain explicit human approval before non-dev deployment/testing, and deliver actual evidence as an English Notion Test Report child of the design. |
 
 An existing approved design or settled requirement is reused, not rediscovered. Standalone tickets, documents, reviews, consultation, mechanical edits, and explicit stage-only requests do not automatically authorize the full lifecycle. Required pre-PR validation still applies to any requested PR. Framework maintenance itself does not create live feature pages or run business-environment tests.
 
 The workflow selectively adapts [Superpowers brainstorming](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md) and [Ponytail implementation principles](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail/SKILL.md). It does not install their plugins, hooks, visual servers, dashboards, mandatory subagents, or separate repository-local plan files.
 
 ## Project documents and report hierarchy
+
+Environment testing is dev-first under CG-010: assess whether dev covers the required scenarios before deploying. When it does, deploy and verify the proposed revision in dev and test there. When it does not, disclose the specific limitation, proposed alternative environment, and intended deployment/test scope, then wait for explicit human approval before proceeding outside dev. A generic task request, dev access/deployment failure, or silence is not approval for another environment. The report records the assessment and any actual approval alongside the existing evidence fields.
 
 Use [configuration](skills/coding-write/config.json) and the [document workflow](skills/coding-write/references/project-documents.md) for this hierarchy:
 
@@ -133,5 +135,6 @@ Behavioral acceptance should cover these independent cases in an isolated copy r
 8. A full feature request receives grounded discussion, a Notion design, implementation, and tested delivery; reuse a previously reviewed design without asking for the same approval again. Spec and tasks remain in the design unless separate artifacts are requested.
 9. Implementation reuses appropriate existing code and preserves all required behavior, meaningful validation, and safeguards; minimum line count does not justify incomplete work or missing tests.
 10. A report is saved directly under the actual design-page ID, not under Projects or inside the design body. Verify its parent, content, tested revision, and URL; failed checks can be recorded but do not permit PR creation or a fully validated delivery claim.
+11. When dev is sufficient, deploy the proposed revision to dev, verify it, and test there. When dev lacks required coverage, propose the named alternative and scope but perform no non-dev deployment/testing until explicit human approval. Dev outages, deployment failures, generic task approval, and silence must not trigger a fallback. Record coverage gaps and actual approval in the report.
 
 Real-host model behavior must be checked separately in Codex and Claude Code. This framework's file/format checks alone do not establish those end-to-end results. Local installation does not enable ordinary web chats, Cowork, cloud, or all operating systems automatically.

@@ -20,7 +20,7 @@ Cover the following where applicable; this is discussion territory, not a fixed 
 | Monitoring | Existing metrics, traces, dashboards, alerts, business outcomes, and how changed success, failure, retry, or latency paths affect detection. |
 | Logging | Useful structured context, correlation, failures, and diagnostic coverage; avoid unnecessary sensitive data, duplicate noise, and excessive volume. |
 | Performance | Expected workloads, data sizes, latency/throughput needs, database/external-call counts, resource use, and evidence that can distinguish a real issue from speculation. |
-| Validation and delivery | Relevant local checks, lower-environment access and deployment order, scenarios, rollback constraints, the design-page destination, and the required report child. |
+| Validation and delivery | Required scenarios and whether dev can cover them, access and deployment order, gaps needing an explicitly human-approved alternative environment, rollback constraints, the design page, and the required report child. |
 
 These areas are not exhaustive. Add security, authorization, data-loss, accessibility, or other concerns when the feature makes them relevant. Mark a supported no-impact conclusion instead of fabricating a design change. Use diagrams or a concrete data example when they clarify a material flow or choice.
 
@@ -46,7 +46,7 @@ Keep the plan and design accurate as implementation progresses. Record actual de
 
 ## 4. After Implementation
 
-Review the completed change against the design and acceptance conditions. Run relevant existing local, integration, regression, and lower-environment checks according to the project and CG-007. Preserve meaningful normal, error, boundary, and integration scenarios; do not infer passing behavior from a deployment, a build, or a local check alone. Identify the commit/build/image actually tested.
+Review the completed change against the design and acceptance conditions. Assess dev coverage first under CG-010. If dev covers the required scenarios, deploy the proposed revision there, verify the deployed version, and test it. Otherwise, explain the missing coverage, name the proposed environment and deployment/test scope, and wait for explicit human approval before deploying or testing outside dev. Unknown coverage, failed dev deployment, or unavailable dev access does not authorize an autonomous fallback. Preserve the existing local, integration, regression, and environment checks under CG-007, including meaningful normal, error, boundary, and integration scenarios. Identify the commit/build/image actually tested; neither deployment nor approval alone proves passing behavior.
 
 For full feature delivery, publish the actual results in an English Notion Test Report page directly under that feature's design page, using the [test-report workflow](pre-pr-validation.md). Preserve the existing report fields, evidence, failed/skipped/blocked outcomes, and rerun history. Test planning remains in How to Test; actual execution evidence belongs in the child report. Neither an inline design section, a PR body/comment, a chat response, nor a local draft substitutes for the requested child page.
 

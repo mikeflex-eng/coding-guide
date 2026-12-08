@@ -8,6 +8,12 @@
     "reference_child_title": "project1",
     "title_template": "{issue_identifier} {issue_title}"
   },
+  "test_environment": {
+    "preferred_environment": "dev",
+    "assess_coverage_before_deploy": true,
+    "deploy_when_dev_sufficient": true,
+    "non_dev_requires_explicit_human_approval": true
+  },
   "test_reports": {
     "default_provider": "notion",
     "language": "en",
