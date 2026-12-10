@@ -49,6 +49,15 @@ Maintain this library through coding-read rule or its learn alias using the [sha
 - **Validation**: Pending real-task validation. An explanation identifies inspected source revisions on both sides, traces concrete data across the boundary, and supports the interaction details with counterpart code. Missing access, version differences, and runtime uncertainty are explicit.
 - **Evidence**: Explicit user instruction captured on 2026-12-03: when a flow interacts with another module, read the relevant latest code in that module and explain the interaction in detail. No counterpart repository was refreshed or analyzed during rule capture.
 
+### CR-006: Evaluate architecture against business functionality and summarize evidence-backed pros and cons
+
+- **Type**: Personal preference; architecture-evaluation workflow.
+- **Applicability**: An explicit evaluate request or equivalent request to assess the current code structure and system architecture, rather than ordinary explanation alone.
+- **Action**: Follow the [evaluation workflow](evaluate.md). Use actual business functionality, relevant Notion documentation, current source, counterpart implementations, and available operational evidence to assess architectural fitness. Critically examine responsibilities and boundaries, dependencies and interfaces, data consistency, performance, monitoring/logging, testability, operability, and other relevant constraints. Connect each material opinion to concrete evidence and business impact. Explain supported strengths and weaknesses in an explicit Pros and Cons summary, distinguish bugs from intentional trade-offs and unverified hypotheses, and prioritize improvements with alternatives, costs, and risks. Retain the beginner-friendly explanation, diagrams, and concrete data examples where useful.
+- **Exceptions**: Do not impose a preferred architecture, manufacture findings or equal pros/cons counts, infer production behavior from source alone, or present missing evidence as a confirmed defect. Ordinary reading does not automatically request an architecture critique. Evaluation is read-only and does not authorize implementation, ticket creation, documentation publication, or PR comments. A revision-specific change review uses coding-review instead.
+- **Validation**: Pending real-task validation. The assessment maps business functions to the actual system, gives specific critical judgments and a supported Pros/Cons summary, explains improvement priorities and trade-offs, and makes source scope and uncertainty explicit. It performs no unsolicited mutations or external publication.
+- **Evidence**: Explicit user instruction captured on 2026-12-10: add evaluate capability to coding-read to assess the current code structure and system from an architecture perspective, grounded in business functionality, with critical opinions and a summary of pros and cons.
+
 ## Retired IDs
 
 None yet.

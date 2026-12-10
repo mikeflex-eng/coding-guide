@@ -8,10 +8,10 @@ Mike's repository root is `/Users/mike/workspace/skills/coding-guide/`. Primary 
 
 | Host | Discovery entry | Source relative to repository | Invocation |
 | --- | --- | --- | --- |
-| Codex | `~/.agents/skills/coding-read` | `skills/coding-read` | `$coding-read`, `$coding-read rule ...`, `$coding-read global ...` |
+| Codex | `~/.agents/skills/coding-read` | `skills/coding-read` | `$coding-read`, `$coding-read evaluate ...`, `$coding-read rule ...`, `$coding-read global ...` |
 | Codex | `~/.agents/skills/coding-write` | `skills/coding-write` | `$coding-write`, `$coding-write rule ...`, `$coding-write global ...` |
 | Codex | `~/.agents/skills/coding-review` | `skills/coding-review` | `$coding-review <PR URL or local scope>` |
-| Claude Code | `~/.claude/skills/coding-read` | `skills/coding-read` | `/coding-read`, `/coding-read rule ...`, `/coding-read global ...` |
+| Claude Code | `~/.claude/skills/coding-read` | `skills/coding-read` | `/coding-read`, `/coding-read evaluate ...`, `/coding-read rule ...`, `/coding-read global ...` |
 | Claude Code | `~/.claude/skills/coding-write` | `skills/coding-write` | `/coding-write`, `/coding-write rule ...`, `/coding-write global ...` |
 | Claude Code | `~/.claude/skills/coding-review` | `skills/coding-review` | `/coding-review <PR URL or local scope>` |
 
@@ -21,7 +21,7 @@ Before installing, inspect existing entries and refuse to overwrite unrelated sk
 
 ## Shared personal startup instructions
 
-[guidance/global.md](../guidance/global.md) is the single tracked personal startup source. `/Users/mike/.codex/AGENTS.md` links to it, and `/Users/mike/.claude/CLAUDE.md` links to the Codex entry. These personal entries route learning to coding-read, implementation and documents to coding-write, and requested PR/local-change reviews to coding-review. Read the selected skill and applicable current rules. These entries are distinct from the discovery entries above.
+[guidance/global.md](../guidance/global.md) is the single tracked personal startup source. `/Users/mike/.codex/AGENTS.md` links to it, and `/Users/mike/.claude/CLAUDE.md` links to the Codex entry. These personal entries route learning and current-system architecture evaluation to coding-read, implementation and documents to coding-write, and requested PR/local-change reviews to coding-review. Read the selected skill and applicable current rules. Evaluation is read-only and reports business-grounded criticism, Pros/Cons, and improvement trade-offs rather than only PR comments. These entries are distinct from the discovery entries above.
 
 Coding-read and coding-write global modes maintain this same source, and their rule libraries remain isolated. Coding-review keeps its review workflow directly in its SKILL.md and does not add rule/global modes. Preserve all entry symlinks and do not create host-specific business logic. Do not maintain business-project startup files. A Codex-home AGENTS.override.md may supersede the expected global file; report it rather than deleting it.
 

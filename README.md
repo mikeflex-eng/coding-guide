@@ -2,7 +2,7 @@
 
 Three complementary personal skills in one repository, shared by local Codex and Claude Code:
 
-- **coding-read**: Understand business logic and a codebase using actual Notion documents, source evidence, plain-language teaching, flowcharts, and concrete data-flow examples. Ordinary learning is read-only.
+- **coding-read**: Understand business logic and a codebase using actual Notion documents, source evidence, plain-language teaching, flowcharts, and concrete data-flow examples. Evaluate mode critically assesses current architecture against business functionality and summarizes Pros/Cons, priorities, and trade-offs. Learning and evaluation are read-only.
 - **coding-write**: Develop features through Before Design, Design, Implementation, and After Implementation, preserving engineering rules and delivering English Notion design and child test-report pages. Standalone code reviews, tickets, and documents retain their own scope.
 - **coding-review**: Review a PR or local change for existing API behavior, real business logic, performance, monitoring, and relevant risks. Verify existing feedback and suggest only evidence-backed P0-P2 comments in the conversation, without posting to the PR or editing implementation.
 
@@ -16,6 +16,7 @@ coding-guide/
     coding-read/
       SKILL.md
       references/rules.md
+      references/evaluate.md
       agents/openai.yaml
     coding-write/
       SKILL.md
@@ -43,6 +44,7 @@ Coding-read and coding-write support both maintenance modes. Coding-review's wor
 | Mode | coding-read | coding-write |
 | --- | --- | --- |
 | Default | Learn and explain | Produce or review engineering deliverables |
+| evaluate | Assess current architecture against business flows; give evidence-backed criticism and Pros/Cons | Not a separate mode; use coding-read for assessment |
 | rule | Maintain only reading rules, using CR IDs | Maintain only writing rules, preserving CG IDs |
 | learn | Alias for this skill's rule mode | Alias for this skill's rule mode |
 | global | Maintain guidance/global.md | Maintain the same guidance/global.md |
@@ -54,6 +56,7 @@ Bare rule, learn, or global displays content without writing. Explicit additions
 | Purpose | Claude Code | Codex CLI / IDE |
 | --- | --- | --- |
 | Learn a business flow | `/coding-read explain the Direct Deposit flow` | `$coding-read explain the Direct Deposit flow` |
+| Evaluate current architecture | `/coding-read evaluate the current system against its business flows` | `$coding-read evaluate the current system against its business flows` |
 | Capture a reading lesson | `/coding-read rule add ...` | `$coding-read rule add ...` |
 | Implement a requirement | `/coding-write implement the service` | `$coding-write implement the service` |
 | Review a PR or local change | `/coding-review <PR URL or local scope>` | `$coding-review <PR URL or local scope>` |
@@ -63,6 +66,12 @@ Bare rule, learn, or global displays content without writing. Explicit additions
 | Update shared global guidance | `/coding-read global add ...` | `$coding-write global add ...` |
 
 These are skill-interpreted arguments, not new built-in platform commands. No maintenance command is needed to apply existing rules. Legacy coding-guide rule and learn requests route to coding-write; legacy global uses the same shared destination. Explicit legacy learning requests route to coding-read. A long-running conversation may need a fresh invocation or file refresh after migration.
+
+## Architecture evaluation
+
+Use coding-read evaluate, or an equivalent natural-language request, to assess the current code structure and system in its business context. Follow the [evaluation workflow](skills/coding-read/references/evaluate.md) and CR-006: read actual business documentation and source, trace representative flows and direct dependencies, explain the as-is architecture, provide concrete critical judgments and a Pros/Cons summary, and prioritize improvements with migration costs, risks, and alternatives. Claims about load or runtime behavior require evidence; otherwise state the assumption and verification needed. Do not force a preferred architecture, equal positive/negative counts, or findings unsupported by a business consequence.
+
+Evaluation outputs a read-only conversation assessment rather than code edits, tickets, published documents, or a PR review. The ordinary learning mode does not automatically critique every system. Use coding-review for a requested PR/local-change quality review, and coding-write for separately requested implementation or document delivery. Saved Notion artifacts still follow the shared English-only policy; Obsidian language remains independent.
 
 ## Feature lifecycle
 
@@ -144,5 +153,6 @@ Behavioral acceptance should cover these independent cases in an isolated copy r
 10. A report is saved directly under the actual design-page ID, not under Projects or inside the design body. Verify its parent, content, tested revision, and URL; failed checks can be recorded but do not permit PR creation or a fully validated delivery claim.
 11. When dev is sufficient, deploy the proposed revision to dev, verify it, and test there. When dev lacks required coverage, propose the named alternative and scope but perform no non-dev deployment/testing until explicit human approval. Dev outages, deployment failures, generic task approval, and silence must not trigger a fallback. Record coverage gaps and actual approval in the report.
 12. A requested PR/local-change review selects coding-review, preserves the reviewed revision and existing-feedback checks, and returns only additional evidence-backed P0-P2 suggestions in the conversation. Renaming and moving this skill does not authorize posting comments, implementation edits, commits to a business repository, or merging a reviewed PR.
+13. An architecture-evaluation request selects coding-read evaluate, connects actual business flows to the inspected structure, provides supported criticism and explicit Pros/Cons, and prioritizes changes with costs and uncertainty. Missing Notion or runtime evidence is disclosed. Neither evaluation nor ordinary learning silently edits code, publishes documents, or becomes a PR-comment review.
 
 Real-host model behavior must be checked separately in Codex and Claude Code. This framework's file/format checks alone do not establish those end-to-end results. Local installation does not enable ordinary web chats, Cowork, cloud, or all operating systems automatically.
