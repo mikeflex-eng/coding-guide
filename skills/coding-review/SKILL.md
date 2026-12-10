@@ -1,9 +1,9 @@
 ---
-name: code-review
+name: coding-review
 description: Review pull requests or local changes for existing API behavior, real business logic, performance, and monitoring impact. Verify existing Codex or other reviewer feedback, then suggest evidence-backed review comments only in the conversation without posting to the PR. Use for requested code reviews and re-reviews, including PRs already reviewed by a bot.
 ---
 
-# Code Review
+# Coding Review
 
 Review the change as a whole, using existing automated review as evidence to verify rather than as proof of coverage. Concentrate effort where repository context, business intent, cross-component behavior, and operational evidence can add confidence. A second model pass alone does not constitute independent validation.
 
@@ -71,4 +71,6 @@ If the PR head advances during review, identify which revision was reviewed and 
 
 The same source instructions support local Codex and Claude Code. Use the tools actually available in the current host: prefer an authorized repository connector when sufficient, otherwise an installed authenticated CLI such as `gh` and local `git`. Neither tool is a mandatory dependency. Treat authentication or access failures as explicit coverage limits, and continue useful local review where possible.
 
-Codex invocation: `$code-review <PR URL or local scope>`. Claude Code invocation: `/code-review <PR URL or local scope>`. The optional `agents/openai.yaml` supplies Codex interface metadata only; the shared review logic does not depend on it. Installation and format validation do not establish successful end-to-end execution in either host.
+Codex invocation: `$coding-review <PR URL or local scope>`. Claude Code invocation: `/coding-review <PR URL or local scope>`. The optional `agents/openai.yaml` supplies Codex interface metadata only; the shared review logic does not depend on it. Installation and format validation do not establish successful end-to-end execution in either host.
+
+This skill is part of the shared coding-guide repository alongside coding-read and coding-write. See [host adapters](../../references/hosts.md) for physical source paths and discovery entries. Explicit maintenance of this skill follows the [shared maintenance policy](../../references/learn.md); ordinary review requests remain conversation-only and do not authorize repository or PR mutations.

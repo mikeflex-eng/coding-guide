@@ -1,4 +1,4 @@
 interface:
-  display_name: "Code Review"
+  display_name: "Coding Review"
   short_description: "Suggest PR comments on API, business, and runtime risks"
-  default_prompt: "Use $code-review to assess existing API behavior, real business logic, performance, and monitoring impact, verify existing feedback, and show suggested review comments only in this conversation without posting to the PR."
+  default_prompt: "Use $coding-review to assess existing API behavior, real business logic, performance, and monitoring impact, verify existing feedback, and show suggested review comments only in this conversation without posting to the PR."

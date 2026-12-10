@@ -2,16 +2,18 @@
 
 ## Repository and physical roots
 
-This repository is the distribution unit and contains two primary skill directories plus shared maintenance resources. Clone or retain the whole repository; copying a single nested skill directory without its shared references is unsupported.
+This repository is the distribution unit and contains three primary skill directories plus shared maintenance resources. Clone or retain the whole repository; copying a single nested skill directory without its shared references is unsupported.
 
-Mike's repository root is `/Users/mike/workspace/skills/coding-guide/`. Primary sources are `skills/coding-read/` and `skills/coding-write/` inside it. These paths describe his local installation, not all machines or cloud environments. Resolve a host-provided skill path to its physical target before resolving `..` links: lexical traversal from a home-directory symlink can otherwise select the wrong shared references. The repository root is two levels above either physical primary skill root.
+Mike's repository root is `/Users/mike/workspace/skills/coding-guide/`. Primary sources are `skills/coding-read/`, `skills/coding-write/`, and `skills/coding-review/` inside it. These paths describe his local installation, not all machines or cloud environments. Resolve a host-provided skill path to its physical target before resolving `..` links: lexical traversal from a home-directory symlink can otherwise select the wrong shared references. The repository root is two levels above each physical primary skill root.
 
 | Host | Discovery entry | Source relative to repository | Invocation |
 | --- | --- | --- | --- |
 | Codex | `~/.agents/skills/coding-read` | `skills/coding-read` | `$coding-read`, `$coding-read rule ...`, `$coding-read global ...` |
 | Codex | `~/.agents/skills/coding-write` | `skills/coding-write` | `$coding-write`, `$coding-write rule ...`, `$coding-write global ...` |
+| Codex | `~/.agents/skills/coding-review` | `skills/coding-review` | `$coding-review <PR URL or local scope>` |
 | Claude Code | `~/.claude/skills/coding-read` | `skills/coding-read` | `/coding-read`, `/coding-read rule ...`, `/coding-read global ...` |
 | Claude Code | `~/.claude/skills/coding-write` | `skills/coding-write` | `/coding-write`, `/coding-write rule ...`, `/coding-write global ...` |
+| Claude Code | `~/.claude/skills/coding-review` | `skills/coding-review` | `/coding-review <PR URL or local scope>` |
 
 Both hosts' entries for a skill must point to the same source. Keep existing `coding-guide` discovery entries pointing to the repository root for the compatibility router; legacy rule/learn calls still target writing rules. Each primary skill's learn mode is an alias for its own rule mode. A desktop picker may offer skill mentions instead of the terminal syntax; use the actual available interface.
 
@@ -19,9 +21,9 @@ Before installing, inspect existing entries and refuse to overwrite unrelated sk
 
 ## Shared personal startup instructions
 
-[guidance/global.md](../guidance/global.md) is the single tracked personal startup source. `/Users/mike/.codex/AGENTS.md` links to it, and `/Users/mike/.claude/CLAUDE.md` links to the Codex entry. These personal entries route learning to coding-read and engineering deliverables to coding-write, then require reading the selected skill and its latest rule library. They are distinct from the discovery entries above.
+[guidance/global.md](../guidance/global.md) is the single tracked personal startup source. `/Users/mike/.codex/AGENTS.md` links to it, and `/Users/mike/.claude/CLAUDE.md` links to the Codex entry. These personal entries route learning to coding-read, implementation and documents to coding-write, and requested PR/local-change reviews to coding-review. Read the selected skill and applicable current rules. These entries are distinct from the discovery entries above.
 
-Both primary skills' global modes maintain this same source. Their rule modes remain isolated. Preserve all entry symlinks and do not create host-specific business logic. Do not maintain business-project startup files. A Codex-home AGENTS.override.md may supersede the expected global file; report it rather than deleting it.
+Coding-read and coding-write global modes maintain this same source, and their rule libraries remain isolated. Coding-review keeps its review workflow directly in its SKILL.md and does not add rule/global modes. Preserve all entry symlinks and do not create host-specific business logic. Do not maintain business-project startup files. A Codex-home AGENTS.override.md may supersede the expected global file; report it rather than deleting it.
 
 ## Host capabilities and source access
 

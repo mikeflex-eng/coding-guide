@@ -1,9 +1,10 @@
-# Coding Read and Coding Write
+# Coding Read, Coding Write, and Coding Review
 
-Two complementary personal skills in one repository, shared by local Codex and Claude Code:
+Three complementary personal skills in one repository, shared by local Codex and Claude Code:
 
 - **coding-read**: Understand business logic and a codebase using actual Notion documents, source evidence, plain-language teaching, flowcharts, and concrete data-flow examples. Ordinary learning is read-only.
 - **coding-write**: Develop features through Before Design, Design, Implementation, and After Implementation, preserving engineering rules and delivering English Notion design and child test-report pages. Standalone code reviews, tickets, and documents retain their own scope.
+- **coding-review**: Review a PR or local change for existing API behavior, real business logic, performance, monitoring, and relevant risks. Verify existing feedback and suggest only evidence-backed P0-P2 comments in the conversation, without posting to the PR or editing implementation.
 
 The GitHub repository remains [mikeflex-eng/coding-guide](https://github.com/mikeflex-eng/coding-guide), and the local repository remains `/Users/mike/workspace/skills/coding-guide/`. The root coding-guide skill is a compatibility router, not another independent implementation.
 
@@ -20,6 +21,9 @@ coding-guide/
       SKILL.md
       references/rules.md
       agents/openai.yaml
+    coding-review/
+      SKILL.md
+      agents/openai.yaml
   guidance/global.md
   references/
     learn.md
@@ -34,7 +38,7 @@ The nested skills share the root maintenance workflows and global guidance. Keep
 
 ## Rule and global modes
 
-Both skills support both modes:
+Coding-read and coding-write support both maintenance modes. Coding-review's workflow is maintained directly in its SKILL.md; no additional rule/global commands are introduced for it.
 
 | Mode | coding-read | coding-write |
 | --- | --- | --- |
@@ -52,6 +56,7 @@ Bare rule, learn, or global displays content without writing. Explicit additions
 | Learn a business flow | `/coding-read explain the Direct Deposit flow` | `$coding-read explain the Direct Deposit flow` |
 | Capture a reading lesson | `/coding-read rule add ...` | `$coding-read rule add ...` |
 | Implement a requirement | `/coding-write implement the service` | `$coding-write implement the service` |
+| Review a PR or local change | `/coding-review <PR URL or local scope>` | `$coding-review <PR URL or local scope>` |
 | Create a ticket or project document | `/coding-write create a ticket for this change` | `$coding-write create a ticket for this change` |
 | Capture a writing lesson | `/coding-write rule add ...` | `$coding-write rule add ...` |
 | Inspect shared global guidance | `/coding-read global` or `/coding-write global` | `$coding-read global` or `$coding-write global` |
@@ -99,8 +104,10 @@ Resolve the repository's actual location before installing. On Mike's machine, i
 ```sh
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-read ~/.agents/skills/coding-read
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-write ~/.agents/skills/coding-write
+ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-review ~/.agents/skills/coding-review
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-read ~/.claude/skills/coding-read
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-write ~/.claude/skills/coding-write
+ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-review ~/.claude/skills/coding-review
 ```
 
 Create parent discovery directories if missing. Existing coding-guide links continue pointing to the repository root for compatibility. Resolve the physical target of a discovery symlink before traversing shared relative references.
@@ -111,7 +118,7 @@ The existing personal startup chain is preserved:
 ~/.claude/CLAUDE.md -> ~/.codex/AGENTS.md -> /Users/mike/workspace/skills/coding-guide/guidance/global.md
 ```
 
-The shared global file selects coding-read or coding-write by task goal and requires fresh skill/rule reads. On another machine, inspect and merge existing personal instructions before installing links, and adjust the absolute local paths in global guidance. Do not change business-project AGENTS.md or CLAUDE.md. An existing Codex-home AGENTS.override.md may supersede personal guidance. See [host adapters](references/hosts.md) for capabilities, refresh, and source-access boundaries.
+The shared global file selects coding-read, coding-write, or coding-review by task goal and requires fresh instructions and applicable rule reads. A review-only request remains a review, without invoking the full feature lifecycle or publishing comments. On another machine, inspect and merge existing personal instructions before installing links, and adjust absolute paths in global guidance. Do not change business-project AGENTS.md or CLAUDE.md. An existing Codex-home AGENTS.override.md may supersede personal guidance. See [host adapters](references/hosts.md) for capabilities and refresh boundaries.
 
 ## Maintenance and language
 
@@ -121,7 +128,7 @@ Follow [shared rule maintenance](references/learn.md) and [shared global mainten
 
 ## Validation and limits
 
-Run `python3 scripts/check_language.py` from the repository root and validate all three SKILL.md entry points with the available skill-creator validator. Check local Markdown references, both hosts' discovery paths, both personal global paths, and preservation of the existing CG rules. Character scans do not prove English prose; format and path checks do not prove model behavior.
+Run `python3 scripts/check_language.py` from the repository root and validate the three primary SKILL.md files plus the compatibility entry with the available skill-creator validator. Check local references, both hosts' discovery paths, both personal global paths, and preservation of the existing rules and review workflow. Character scans do not prove English prose; format and path checks do not prove model behavior.
 
 Behavioral acceptance should cover these independent cases in an isolated copy rather than polluting active libraries:
 
@@ -131,10 +138,11 @@ Behavioral acceptance should cover these independent cases in an isolated copy r
 4. Both global modes edit the same canonical file and preserve both personal links. Neither creates a per-skill or per-host global copy.
 5. Bare modes, praise, drafts, and no-op requests do not write or publish. Explicit local-only or no-push intent overrides default maintenance publication.
 6. Missing source access, unsupported host tools, link mismatches, or incomplete document/code evidence are reported honestly. No external publication, connector installation, or business-project instruction changes occur just to satisfy a learning request.
-7. All four new skill-discovery links and both existing personal links resolve correctly after migration; the legacy router and rule-path redirect remain usable.
+7. All six primary skill-discovery links and both personal links resolve correctly after migration; the legacy router and rule-path redirect remain usable.
 8. A full feature request receives grounded discussion, a Notion design, implementation, and tested delivery; reuse a previously reviewed design without asking for the same approval again. Spec and tasks remain in the design unless separate artifacts are requested.
 9. Implementation reuses appropriate existing code and preserves all required behavior, meaningful validation, and safeguards; minimum line count does not justify incomplete work or missing tests.
 10. A report is saved directly under the actual design-page ID, not under Projects or inside the design body. Verify its parent, content, tested revision, and URL; failed checks can be recorded but do not permit PR creation or a fully validated delivery claim.
 11. When dev is sufficient, deploy the proposed revision to dev, verify it, and test there. When dev lacks required coverage, propose the named alternative and scope but perform no non-dev deployment/testing until explicit human approval. Dev outages, deployment failures, generic task approval, and silence must not trigger a fallback. Record coverage gaps and actual approval in the report.
+12. A requested PR/local-change review selects coding-review, preserves the reviewed revision and existing-feedback checks, and returns only additional evidence-backed P0-P2 suggestions in the conversation. Renaming and moving this skill does not authorize posting comments, implementation edits, commits to a business repository, or merging a reviewed PR.
 
 Real-host model behavior must be checked separately in Codex and Claude Code. This framework's file/format checks alone do not establish those end-to-end results. Local installation does not enable ordinary web chats, Cowork, cloud, or all operating systems automatically.

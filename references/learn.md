@@ -2,7 +2,7 @@
 
 ## Select the rule library before editing
 
-Both primary skills support `rule` and its `learn` alias, but each owns a separate canonical library:
+Coding-read and coding-write support `rule` and its `learn` alias, each with a separate canonical library. Coding-review's instructions are maintained directly in its SKILL.md on an explicit maintenance request; it does not introduce a third rule library or rule/global commands.
 
 | Calling skill | Canonical library relative to repository root | ID namespace |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ When source access or write permission is unavailable, deliver an English unappl
 
 ## Git and permissions
 
-The user's standing preference authorizes committing and pushing maintenance changes to either skill, its rules, shared global guidance, and this framework after validation. No repeated publication confirmation is needed. A request for a draft, local-only work, no commit, or no push overrides the default; honor commit-only requests without pushing. Read-only learning, ordinary engineering deliverables, viewing commands, and no-op captures do not create empty commits or publish unrelated pending work. This authorization does not extend to business repositories or external ticket/document creation.
+The user's standing preference authorizes committing and pushing maintenance changes to these skills, their existing rule libraries, shared global guidance, and this framework after validation. No repeated publication confirmation is needed. A request for a draft, local-only work, no commit, or no push overrides the default; honor commit-only requests without pushing. Read-only learning, ordinary engineering deliverables, review-only tasks, viewing commands, and no-op captures do not create empty commits or publish unrelated pending work. This authorization does not extend to business repositories or external ticket/document creation.
 
 Review staged and unstaged changes and include only the authorized update, with English commit messages. Preserve unrelated edits and staging; do not use blanket staging or publish unrelated outgoing commits. If changes cannot be safely separated, keep the update local and explain.
 

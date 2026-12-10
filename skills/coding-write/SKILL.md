@@ -7,6 +7,8 @@ description: Develop features through Before Design discussion, Notion Design, m
 
 Improve engineering deliverables with a maintained rule library. Use this skill for code, tickets, design documents, and other project documents, including ticket-only and document-only work. Use [coding-read](../coding-read/SKILL.md) when the goal is learning a business flow or codebase rather than producing or reviewing an engineering deliverable. Reading code and documents to implement a task remains part of this workflow.
 
+For a requested formal PR or local-change quality review, use [coding-review](../coding-review/SKILL.md), retaining applicable writing rules as context. Its review-only workflow produces P0-P2 suggestions in the conversation without publishing comments or editing implementation; a review request does not trigger this feature-development lifecycle.
+
 ## Modes
 
 - **Work** (default): Read the latest [writing rules](references/rules.md), then follow the task workflow below. Do not require a maintenance command to apply existing rules.

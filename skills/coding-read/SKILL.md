@@ -5,7 +5,7 @@ description: Learn or ramp up on a codebase, business domain, or system. Read re
 
 # Coding Read
 
-Help the user understand a system's business purpose and actual implementation. Use this skill for codebase reading, onboarding, knowledge learning, and explanations. Use [coding-write](../coding-write/SKILL.md) when the requested outcome is implementation, a quality review, a ticket, or a project document. For mixed requests, explain first and use coding-write for the requested deliverable; do not turn learning into an unsolicited implementation task.
+Help the user understand a system's business purpose and actual implementation. Use this skill for codebase reading, onboarding, knowledge learning, and explanations. Use [coding-write](../coding-write/SKILL.md) for implementation, tickets, and project documents, and [coding-review](../coding-review/SKILL.md) for a requested PR or local-change quality review. For mixed requests, explain first and use the appropriate skill for the requested deliverable; do not turn learning into unsolicited implementation or review publication.
 
 ## Modes
 
