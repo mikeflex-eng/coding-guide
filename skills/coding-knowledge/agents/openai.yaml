@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coding Knowledge"
+  short_description: "Save and search an interactive local engineering knowledge base"
+  default_prompt: "Use $coding-knowledge to summarize and save this discussion with a beginner-friendly explanation, a flowchart, and a concrete sample, then refresh the overall index. Use search for read-only retrieval."

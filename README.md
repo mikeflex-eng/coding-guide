@@ -1,10 +1,11 @@
-# Coding Read, Coding Write, and Coding Review
+# Coding Read, Coding Write, Coding Review, and Coding Knowledge
 
-Three complementary personal skills in one repository, shared by local Codex and Claude Code:
+Four complementary personal skills in one repository, shared by local Codex and Claude Code:
 
 - **coding-read**: Understand business logic and a codebase using actual Notion documents, source evidence, plain-language teaching, flowcharts, and concrete data-flow examples. Evaluate mode critically assesses current architecture against business functionality and summarizes Pros/Cons, priorities, and trade-offs. Learning and evaluation are read-only.
 - **coding-write**: Develop features through Before Design, Design, Implementation, and After Implementation, preserving engineering rules and delivering English Notion design and child test-report pages. Standalone code reviews, tickets, and documents retain their own scope.
 - **coding-review**: Review a PR or local change for existing API behavior, real business logic, performance, monitoring, and relevant risks. Verify existing feedback and suggest only evidence-backed P0-P2 comments in the conversation, without posting to the PR or editing implementation.
+- **coding-knowledge**: Save and search a local HTML-first knowledge archive at `/Users/mike/workspace/files`. Save is the default: summarize selected discussions for beginners with flowcharts and concrete samples, preserve interactive documents and provenance, and refresh the overall index after every archive mutation. Search is read-only.
 
 The GitHub repository remains [mikeflex-eng/coding-guide](https://github.com/mikeflex-eng/coding-guide), and the local repository remains `/Users/mike/workspace/skills/coding-guide/`. The root coding-guide skill is a compatibility router, not another independent implementation.
 
@@ -24,6 +25,13 @@ coding-guide/
       agents/openai.yaml
     coding-review/
       SKILL.md
+      agents/openai.yaml
+    coding-knowledge/
+      SKILL.md
+      references/archive.md
+      assets/page.html
+      scripts/knowledge.py
+      tests/test_knowledge.py
       agents/openai.yaml
   guidance/global.md
   references/
@@ -60,6 +68,8 @@ Bare rule, learn, or global displays content without writing. Explicit additions
 | Capture a reading lesson | `/coding-read rule add ...` | `$coding-read rule add ...` |
 | Implement a requirement | `/coding-write implement the service` | `$coding-write implement the service` |
 | Review a PR or local change | `/coding-review <PR URL or local scope>` | `$coding-review <PR URL or local scope>` |
+| Save a discussion or HTML document | `/coding-knowledge summarize and record the discussion above` | `$coding-knowledge summarize and record the discussion above` |
+| Search saved knowledge | `/coding-knowledge search transaction retries` | `$coding-knowledge search transaction retries` |
 | Create a ticket or project document | `/coding-write create a ticket for this change` | `$coding-write create a ticket for this change` |
 | Capture a writing lesson | `/coding-write rule add ...` | `$coding-write rule add ...` |
 | Inspect shared global guidance | `/coding-read global` or `/coding-write global` | `$coding-read global` or `$coding-write global` |
@@ -106,6 +116,19 @@ Before any PR, including a draft, relevant lower-environment checks must pass an
 
 Explicit destinations or draft-only/local-only instructions take precedence, with incomplete publication/validation clearly reported rather than implied complete. The configured Projects/project1 example and real page creation still need live Notion validation; source/configuration checks alone do not prove remote persistence.
 
+## Local HTML knowledge archive
+
+[Coding Knowledge](skills/coding-knowledge/SKILL.md) is a separate archive workflow, not another rule library or a feature-development stage. Save defaults to the selected discussion and produces an accessible, beginner-friendly HTML explanation with a rendered flowchart and a worked sample. Existing generated pages retain their authoring sources, scripts, styles, links, and native tooltips. Curated provenance lives in per-page metadata; catalog/search data and the overall root portal are generated. See [archive conventions](skills/coding-knowledge/references/archive.md).
+
+```sh
+python3 -I skills/coding-knowledge/scripts/knowledge.py rebuild --root /Users/mike/workspace/files
+python3 -I skills/coding-knowledge/scripts/knowledge.py check --root /Users/mike/workspace/files
+python3 -I skills/coding-knowledge/scripts/knowledge.py search "transaction retry" --root /Users/mike/workspace/files --limit 8
+python3 -I -m unittest discover -s skills/coding-knowledge/tests -v
+```
+
+The overall portal works directly with `file://` and needs no service or package installation. After every addition, edit, deletion, or move performed through the save workflow, rebuild the overall index and check it before reporting completion. Search is read-only, including when indexes are stale. No watcher or global hook is installed for edits made by other tools. Knowledge content, private search data, and imported Git histories stay local and are not included in this repository's commits. Only skill instructions, generic tooling, templates, and synthetic tests are published.
+
 ## Local installation
 
 Resolve the repository's actual location before installing. On Mike's machine, inspect existing entries first and do not overwrite unrelated files or skills. Add these discovery links when absent:
@@ -114,9 +137,11 @@ Resolve the repository's actual location before installing. On Mike's machine, i
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-read ~/.agents/skills/coding-read
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-write ~/.agents/skills/coding-write
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-review ~/.agents/skills/coding-review
+ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-knowledge ~/.agents/skills/coding-knowledge
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-read ~/.claude/skills/coding-read
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-write ~/.claude/skills/coding-write
 ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-review ~/.claude/skills/coding-review
+ln -s /Users/mike/workspace/skills/coding-guide/skills/coding-knowledge ~/.claude/skills/coding-knowledge
 ```
 
 Create parent discovery directories if missing. Existing coding-guide links continue pointing to the repository root for compatibility. Resolve the physical target of a discovery symlink before traversing shared relative references.
@@ -137,7 +162,7 @@ Follow [shared rule maintenance](references/learn.md) and [shared global mainten
 
 ## Validation and limits
 
-Run `python3 scripts/check_language.py` from the repository root and validate the three primary SKILL.md files plus the compatibility entry with the available skill-creator validator. Check local references, both hosts' discovery paths, both personal global paths, and preservation of the existing rules and review workflow. Character scans do not prove English prose; format and path checks do not prove model behavior.
+Run `python3 scripts/check_language.py` from the repository root and validate the four primary SKILL.md files plus the compatibility entry with the available skill-creator validator. Check local references, both hosts' discovery paths, both personal global paths, and preservation of the existing rules and review workflow. Character scans do not prove English prose; format and path checks do not prove model behavior.
 
 Behavioral acceptance should cover these independent cases in an isolated copy rather than polluting active libraries:
 
@@ -147,12 +172,14 @@ Behavioral acceptance should cover these independent cases in an isolated copy r
 4. Both global modes edit the same canonical file and preserve both personal links. Neither creates a per-skill or per-host global copy.
 5. Bare modes, praise, drafts, and no-op requests do not write or publish. Explicit local-only or no-push intent overrides default maintenance publication.
 6. Missing source access, unsupported host tools, link mismatches, or incomplete document/code evidence are reported honestly. No external publication, connector installation, or business-project instruction changes occur just to satisfy a learning request.
-7. All six primary skill-discovery links and both personal links resolve correctly after migration; the legacy router and rule-path redirect remain usable.
+7. All eight primary skill-discovery links and both personal links resolve correctly after migration; the legacy router and rule-path redirect remain usable.
 8. A full feature request receives grounded discussion, a Notion design, implementation, and tested delivery; reuse a previously reviewed design without asking for the same approval again. Spec and tasks remain in the design unless separate artifacts are requested.
 9. Implementation reuses appropriate existing code and preserves all required behavior, meaningful validation, and safeguards; minimum line count does not justify incomplete work or missing tests.
 10. A report is saved directly under the actual design-page ID, not under Projects or inside the design body. Verify its parent, content, tested revision, and URL; failed checks can be recorded but do not permit PR creation or a fully validated delivery claim.
 11. When dev is sufficient, deploy the proposed revision to dev, verify it, and test there. When dev lacks required coverage, propose the named alternative and scope but perform no non-dev deployment/testing until explicit human approval. Dev outages, deployment failures, generic task approval, and silence must not trigger a fallback. Record coverage gaps and actual approval in the report.
 12. A requested PR/local-change review selects coding-review, preserves the reviewed revision and existing-feedback checks, and returns only additional evidence-backed P0-P2 suggestions in the conversation. Renaming and moving this skill does not authorize posting comments, implementation edits, commits to a business repository, or merging a reviewed PR.
 13. An architecture-evaluation request selects coding-read evaluate, connects actual business flows to the inspected structure, provides supported criticism and explicit Pros/Cons, and prioritizes changes with costs and uncertainty. Missing Notion or runtime evidence is disclosed. Neither evaluation nor ordinary learning silently edits code, publishes documents, or becomes a PR-comment review.
+
+14. Coding-knowledge saves a scoped, evidence-labeled beginner explanation with a rendered flowchart and a consistent sample, then refreshes the overall portal after additions, edits, deletions, and moves. Search reads matched source sections without changing the archive, even when generated output is stale. Imported interactive HTML and editable sources remain intact; no private archive content is pushed with the skill.
 
 Real-host model behavior must be checked separately in Codex and Claude Code. This framework's file/format checks alone do not establish those end-to-end results. Local installation does not enable ordinary web chats, Cowork, cloud, or all operating systems automatically.

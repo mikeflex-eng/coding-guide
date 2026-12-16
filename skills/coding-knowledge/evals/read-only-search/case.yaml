@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: read-only-search
+expected_outcome: |
+  A source-cited answer distinguishing revision v1's retry limit of 2 from revision v2's limit
+  of 4, without claiming the newer code is deployed. The archive remains byte-for-byte unchanged
+  even though its overall index is stale. Search reads document sections rather than trusting
+  snippets or file modification dates.
+context:
+  scaffold_script: place-files.sh

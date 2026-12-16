@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: save-discussion
+expected_outcome: |
+  A self-contained English HTML explanation in the isolated archive with a rendered flowchart,
+  a consistent synthetic sample, explicit proposal status and retention uncertainty, provenance
+  metadata, and a freshly generated overall index and search data. No private archive or external
+  service is changed.

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root { color-scheme: light dark; --bg:#f6f7f9; --paper:#fff; --ink:#202a37; --muted:#526172; --line:#c9d2df; --accent:#185fa5; --note:#edf4fc; }
+@media(prefers-color-scheme:dark) { :root { --bg:#171c24; --paper:#202733; --ink:#edf1f7; --muted:#b2bfd0; --line:#536176; --accent:#91c5ff; --note:#263b54; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.75 system-ui,-apple-system,"PingFang SC",sans-serif; }
+main { max-width:1020px; margin:auto; padding:32px 24px 80px; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+h1 { font-size:clamp(26px,5vw,36px); line-height:1.3; }
+h2 { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); scroll-margin-top:16px; }
+.lead { font-size:19px; } .meta,figcaption { color:var(--muted); font-size:14px; }
+.note { border-left:4px solid var(--accent); background:var(--note); padding:12px 18px; }
+.panel,details { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin:18px 0; }
+summary { cursor:pointer; font-weight:600; }
+code,pre { font-family:ui-monospace,Menlo,monospace; }
+code { overflow-wrap:anywhere; } pre { overflow:auto; padding:16px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+.table-wrap,.diagram { overflow:auto; }
+table { width:100%; border-collapse:collapse; background:var(--paper); }
+th,td { border:1px solid var(--line); text-align:left; padding:9px 12px; vertical-align:top; }
+mark { background:#ffdf87; color:#29220e; border-radius:3px; padding:0 2px; }
+svg { width:100%; min-width:650px; height:auto; color:var(--ink); }
+svg .node { fill:var(--paper); stroke:var(--line); stroke-width:2; }
+svg .decision { fill:var(--note); stroke:var(--accent); stroke-width:2; }
+svg text { fill:currentColor; font:15px system-ui,sans-serif; text-anchor:middle; }
+svg .arrow { stroke:var(--accent); stroke-width:2; fill:none; marker-end:url(#arrow); }
+@media(max-width:600px) { main { padding:22px 14px 56px; } th,td { padding:7px 9px; } }
+</style>
+</head>
+<body><main>
+<nav aria-label="{{NAV_LABEL}}"><a href="{{HOME_RELATIVE_URL}}">{{HOME_LABEL}}</a></nav>
+<header>
+<h1>{{TITLE}}</h1>
+<p class="lead">{{ONE_SENTENCE_EXPLANATION}}</p>
+<p class="meta">{{CAPTURE_DATE_AND_EVIDENCE_SCOPE}}</p>
+</header>
+<section id="purpose">
+<h2>{{PURPOSE_HEADING}}</h2>
+<p>{{BUSINESS_PROBLEM_AND_WHY_IT_MATTERS}}</p>
+<div class="note">{{FACTS_VS_PROPOSALS_AND_UNCERTAINTY}}</div>
+</section>
+<section id="terms">
+<h2>{{TERMS_HEADING}}</h2>
+<dl>{{PLAIN_LANGUAGE_TERM_DEFINITIONS}}</dl>
+</section>
+<section id="flow">
+<h2>{{FLOW_HEADING}}</h2>
+<p>{{NORMAL_FLOW_EXPLANATION}}</p>
+<figure>
+<div class="diagram">
+<!-- Replace this illustrative structure and all labels to fit the actual topic. -->
+<svg viewBox="0 0 880 290" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">{{FLOW_TITLE}}</title>
+<desc id="flow-desc">{{FLOW_TEXT_EQUIVALENT}}</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9z" fill="var(--accent)"></path></marker></defs>
+<rect class="node" x="20" y="80" width="170" height="60" rx="9"></rect><text x="105" y="115">{{INPUT_LABEL}}</text>
+<path class="arrow" d="M190 110 H265"></path>
+<polygon class="decision" points="365,40 465,110 365,180 265,110"></polygon><text x="365" y="115">{{DECISION_LABEL}}</text>
+<path class="arrow" d="M465 110 H610"></path><text x="535" y="98">{{YES_LABEL}}</text>
+<rect class="node" x="610" y="80" width="240" height="60" rx="9"></rect><text x="730" y="115">{{NORMAL_OUTPUT_LABEL}}</text>
+<path class="arrow" d="M365 180 V230 H610"></path><text x="450" y="219">{{NO_LABEL}}</text>
+<rect class="node" x="610" y="200" width="240" height="60" rx="9"></rect><text x="730" y="235">{{ALTERNATE_OUTPUT_LABEL}}</text>
+</svg>
+</div>
+<figcaption>{{FLOW_TEXT_EQUIVALENT}}</figcaption>
+</figure>
+</section>
+<section id="sample">
+<h2>{{SAMPLE_HEADING}}</h2>
+<p>{{SYNTHETIC_SAMPLE_SETUP}}</p>
+<pre><code>{{ESCAPED_SAMPLE_INPUT}}</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>{{STAGE_LABEL}}</th><th>{{INPUT_LABEL}}</th><th>{{ACTION_LABEL}}</th><th>{{OUTPUT_LABEL}}</th></tr></thead>
+<tbody>{{CONSISTENT_SAMPLE_STAGE_ROWS}}</tbody>
+</table></div>
+<p>{{SAMPLE_RESULT_AND_DOWNSTREAM_EFFECT}}</p>
+<details><summary>{{ALTERNATE_PATH_HEADING}}</summary><p>{{SAMPLE_ALTERNATE_OR_FAILURE_PATH}}</p></details>
+</section>
+<section id="decisions">
+<h2>{{DECISIONS_HEADING}}</h2>
+{{ACTUAL_DECISIONS_ALTERNATIVES_AND_TRADEOFFS}}
+</section>
+<section id="limits">
+<h2>{{LIMITS_HEADING}}</h2>
+<ul>{{OPEN_QUESTIONS_AND_EVIDENCE_GAPS}}</ul>
+</section>
+<section id="sources">
+<h2>{{SOURCES_HEADING}}</h2>
+<ul>{{ACTUAL_SOURCE_LINKS_AND_INSPECTED_REVISIONS}}</ul>
+</section>
+</main></body></html>

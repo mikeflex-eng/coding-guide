@@ -2,20 +2,22 @@
 
 ## Repository and physical roots
 
-This repository is the distribution unit and contains three primary skill directories plus shared maintenance resources. Clone or retain the whole repository; copying a single nested skill directory without its shared references is unsupported.
+This repository is the distribution unit and contains four primary skill directories plus shared maintenance resources. Clone or retain the whole repository; copying a single nested skill directory without its shared references is unsupported.
 
-Mike's repository root is `/Users/mike/workspace/skills/coding-guide/`. Primary sources are `skills/coding-read/`, `skills/coding-write/`, and `skills/coding-review/` inside it. These paths describe his local installation, not all machines or cloud environments. Resolve a host-provided skill path to its physical target before resolving `..` links: lexical traversal from a home-directory symlink can otherwise select the wrong shared references. The repository root is two levels above each physical primary skill root.
+Mike's repository root is `/Users/mike/workspace/skills/coding-guide/`. Primary sources are `skills/coding-read/`, `skills/coding-write/`, `skills/coding-review/`, and `skills/coding-knowledge/` inside it. These paths describe his local installation, not all machines or cloud environments. Resolve a host-provided skill path to its physical target before resolving `..` links: lexical traversal from a home-directory symlink can otherwise select the wrong shared references. The repository root is two levels above each physical primary skill root.
 
 | Host | Discovery entry | Source relative to repository | Invocation |
 | --- | --- | --- | --- |
 | Codex | `~/.agents/skills/coding-read` | `skills/coding-read` | `$coding-read`, `$coding-read evaluate ...`, `$coding-read rule ...`, `$coding-read global ...` |
 | Codex | `~/.agents/skills/coding-write` | `skills/coding-write` | `$coding-write`, `$coding-write rule ...`, `$coding-write global ...` |
 | Codex | `~/.agents/skills/coding-review` | `skills/coding-review` | `$coding-review <PR URL or local scope>` |
+| Codex | `~/.agents/skills/coding-knowledge` | `skills/coding-knowledge` | `$coding-knowledge [save] ...`, `$coding-knowledge search ...` |
 | Claude Code | `~/.claude/skills/coding-read` | `skills/coding-read` | `/coding-read`, `/coding-read evaluate ...`, `/coding-read rule ...`, `/coding-read global ...` |
 | Claude Code | `~/.claude/skills/coding-write` | `skills/coding-write` | `/coding-write`, `/coding-write rule ...`, `/coding-write global ...` |
 | Claude Code | `~/.claude/skills/coding-review` | `skills/coding-review` | `/coding-review <PR URL or local scope>` |
+| Claude Code | `~/.claude/skills/coding-knowledge` | `skills/coding-knowledge` | `/coding-knowledge [save] ...`, `/coding-knowledge search ...` |
 
-Both hosts' entries for a skill must point to the same source. Keep existing `coding-guide` discovery entries pointing to the repository root for the compatibility router; legacy rule/learn calls still target writing rules. Each primary skill's learn mode is an alias for its own rule mode. A desktop picker may offer skill mentions instead of the terminal syntax; use the actual available interface.
+Both hosts' entries for a skill must point to the same source. Keep existing `coding-guide` discovery entries pointing to the repository root for the compatibility router; legacy rule/learn calls still target writing rules. For coding-read and coding-write, learn is an alias for that skill's own rule mode; coding-review and coding-knowledge do not add these maintenance modes. A desktop picker may offer skill mentions instead of the terminal syntax; use the actual available interface.
 
 Before installing, inspect existing entries and refuse to overwrite unrelated skills. After a move, verify all discovery entries rather than only moving source files. Optional `agents/openai.yaml` files are Codex UI metadata; Claude Code uses the same shared SKILL.md instructions without needing corresponding UI metadata.
 
