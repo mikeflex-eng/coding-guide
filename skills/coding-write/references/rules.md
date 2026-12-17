@@ -1,15 +1,31 @@
 # Coding Rule Library
 
-Update this file only through an explicitly requested capture or maintenance operation. Do not promote discussion examples into active rules automatically.
+Update this file only through an explicitly requested capture or maintenance operation. Do not promote discussion examples into active rules automatically. Detailed validation criteria and historical evidence live in [rule-history.md](rule-history.md).
 
 ## Maintenance conventions
 
 - Write every rule and all supporting content in English, even when the source conversation or capture request is in Chinese. Translate or paraphrase the evidence; do not retain original Chinese quotations.
 - Use stable IDs such as `CG-001` and `CG-002`. Allocate one above the largest ID actually assigned in active rules or retired records, ignoring example IDs in instructions. Start at `CG-001` when none have been assigned. Never reuse retired IDs.
 - Distinguish engineering lessons from personal preferences. Prefer project-local guidance for project-specific requirements; a capture request alone does not authorize editing other project files.
-- State applicability and concrete action, with exceptions where useful. Include a discriminating validation method or example, and label validation as verified or pending.
+- State applicability and concrete action, with exceptions where useful. Include a validation status, and record detailed validation/evidence in [rule-history.md](rule-history.md).
 - Keep only the short background needed to understand a lesson. Remove credentials, personal information, customer data, proprietary code, and raw conversation transcripts.
 - Preserve IDs when revising. Record retired IDs after merges or removal, including the merge target or removal reason. Removing rule text does not remove its Git history.
+
+## Quick index
+
+| ID | Scope | Core rule |
+| --- | --- | --- |
+| `CG-001` | `flex2-spec` contract changes | Update `flex2-spec` and generate/consume the new client before dependent coding; no local substitute DTOs |
+| `CG-002` | SQL / ORM queries | Review touched queries for predicates, indexes, joins, pagination, and N+1; distinguish static vs measured |
+| `CG-003` | Linear tickets | Keep title and description brief and scoped to what the ticket does; omit design/AC/test plans |
+| `CG-004` | Feature / project designs | Follow the standard section order in [project-documents.md](project-documents.md); clarify unclear Must-have items |
+| `CG-005` | Project doc destination | Save under Notion `Projects` ([config.json](../config.json)) titled `{issue_identifier} {issue_title}` |
+| `CG-006` | Document language | All Notion documents must be English; Obsidian follows its own conversation/vault rules |
+| `CG-007` | Pre-PR validation & report | Test in a lower env first and save report as a Notion child of Design; PR carries link only |
+| `CG-008` | Full feature lifecycle | Follow Before Design → Notion Design → Implementation → After Implementation ([feature-lifecycle.md](feature-lifecycle.md)) |
+| `CG-009` | Implementation | Reuse established code first; deliver the smallest complete change without weakening safeguards |
+| `CG-010` | Lower-env selection | Assess `dev` coverage first; get explicit human approval before deploying/testing outside `dev` |
+| `CG-011` | API optional inputs | Guard and test absent, explicit `null`, and empty (`[]`/`{}`/`""`) consistently across layers |
 
 ## Active rules
 
@@ -17,125 +33,89 @@ Update this file only through an explicitly requested capture or maintenance ope
 
 - **Type**: Engineering lesson; user-required integration workflow.
 - **Applicability**: A coding task depends on an API contract change in `flex2-spec`, in any project consuming that contract.
-- **Action**: Update `flex2-spec` first. Obtain the new client version for the updated specification, then generate or regenerate the client for that version using the established project workflow. Ensure the consuming project uses the updated generated client before starting implementation that depends on the contract change. Do not create local API models, duplicate DTOs, or handwritten replacement types to work around a missing or outdated generated client. If the new version or client generation is unavailable, report the blocker and pause the dependent implementation until it is available.
-- **Exceptions**: This sequence applies only when a `flex2-spec` change is required. Tasks that do not need a specification change can proceed with the existing client. Unrelated internal domain models are outside this rule's scope.
-- **Validation**: Pending real-task validation. For a task requiring a contract change, confirm that the specification was updated, the new client version was obtained and used to generate the client, and the consuming project resolves the required generated types before dependent implementation begins. Confirm that no local replacement API models were introduced.
-- **Evidence**: Explicit user instruction captured on 2026-12-03: complete the `flex2-spec` update and new-version client generation before dependent coding, without introducing local model substitutes. No generation, release, or consuming-project tests were performed during capture.
+- **Action**: Update `flex2-spec` first, obtain the new client version, generate or regenerate the client, and consume it before starting dependent implementation. Do not create local API models, duplicate DTOs, or handwritten replacement types. If blocked, report the blocker and pause dependent implementation.
+- **Exceptions**: Tasks not changing `flex2-spec` continue with the existing client. Unrelated internal domain models are outside scope.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-001-update-flex2-spec-and-generate-the-client-before-dependent-implementation)).
 
 ### CG-002: Review SQL for optimization opportunities
 
 - **Type**: Engineering lesson; user-required review workflow.
-- **Applicability**: A coding task includes SQL-related code, whether SQL is written directly or generated by an ORM or query builder. Review the queries relevant to the task.
-- **Action**: Assess whether the SQL can be improved. Consider predicates and index usage, join strategy, unnecessary columns or rows, sorting and pagination, and repeated queries such as N+1 access. Use available schema, index definitions, data-volume context, and execution plans when useful. Preserve query semantics and weigh read improvements against write and storage costs before recommending an index or rewrite. Report concrete optimization opportunities, or explain why no change is warranted. Distinguish evidence-backed findings from assumptions when runtime information is unavailable.
-- **Exceptions**: Reviewing optimization potential does not require changing an already suitable query or expanding the task into an unrelated database audit. Missing database access does not prevent a static review, but limits performance conclusions.
-- **Validation**: Pending real-task validation. Confirm that relevant SQL was reviewed and findings or a no-change rationale were reported. For implemented optimizations, verify equivalent results and compare execution plans or representative performance measurements where available; do not claim measured gains without measurements.
-- **Evidence**: Explicit user instruction captured on 2026-12-03: review SQL-related code for optimization opportunities. No SQL execution or performance benchmark was performed during capture.
+- **Applicability**: A coding task includes SQL-related code (direct SQL, ORM, or query builder).
+- **Action**: Review relevant queries for predicates, index usage, join strategy, unnecessary columns/rows, sorting/pagination, and N+1 access. Weigh read gains against write/storage costs. Report concrete opportunities or a no-change rationale, distinguishing evidence from assumptions; never claim measured gains without measurements.
+- **Exceptions**: Does not require changing an already suitable query or auditing unrelated database code.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-002-review-sql-for-optimization-opportunities)).
 
 ### CG-003: Keep Linear ticket descriptions brief and scoped to what the ticket does
 
 - **Type**: Personal preference; ticket-writing convention.
-- **Applicability**: Creating a Linear ticket, or rewriting a ticket's description, in any project.
-- **Action**: Keep the title and description short. State only what the ticket will do. Leave out detailed context or background, design, implementation details, acceptance criteria, in-scope and out-of-scope lists, risks, and how-to-test sections, including collapsible notes sections that hold the same material. Keep that detail in the conversation, a design document, or the pull request.
-- **Exceptions**: Include a specific item when the user asks for it for that ticket, or when a ticket template the user chose requires it.
-- **Validation**: Pending real-task validation. A compliant description reads as a few sentences or bullets about the ticket's goal and contains none of the excluded sections. A description with root-cause analysis, proposed code, acceptance criteria, or test plans does not comply.
-- **Evidence**: Explicit user instruction captured on 2026-12-03, after a ticket was created with long problem, root-cause, proposed-fix, pre-merge, acceptance-criteria, and agent-notes sections.
+- **Applicability**: Creating or rewriting a Linear ticket description in any project.
+- **Action**: Keep title and description short, stating only what the ticket will do. Omit background/context, design, implementation details, acceptance criteria, in/out-of-scope lists, risks, and test plans (including collapsible notes sections).
+- **Exceptions**: Include a specific item if the user requests it or a chosen ticket template requires it.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-003-keep-linear-ticket-descriptions-brief-and-scoped-to-what-the-ticket-does)).
 
 ### CG-004: Structure feature and project design documents with the standard section set
 
 - **Type**: Personal preference; design-document convention.
-- **Applicability**: The user explicitly asks for a feature design, project design, project document, or a similar design-level document, or the task reaches Design in the requested full feature lifecycle under CG-008. Do not apply it to tickets, pull request descriptions, or ordinary learning and consultation answers.
-- **Action**: Use the sections below, in this order. Include every Must have section. Include Nice to have sections when they are relevant to the design.
-
-  | Category | Priority | Section | Content |
-  |---|---|---|---|
-  | Must have | P0 | Context | Project background, current state, and why the work is happening now |
-  | Must have | P0 | Problem & Goals | The problem to solve and the expected outcome |
-  | Must have | P0 | In Scope | What this effort explicitly delivers |
-  | Must have | P0 | Out of Scope | What this effort explicitly does not do, to prevent scope creep |
-  | Must have | P0 | Acceptance Criteria | Verifiable completion conditions that define when the work can be accepted |
-  | Must have | P1 | Users & Use Cases | Target users, core usage scenarios, and flows |
-  | Must have | P1 | Ownership & Stakeholders | Owner, contributors, reviewers, and decision makers |
-  | Must have | P1 | Design | Overall approach, system interactions, and interface or data design |
-  | Must have | P1 | Implementation Plan | How the work will land, task breakdown, and implementation order |
-  | Must have | P1 | Dependencies & Constraints | Prerequisites, external collaboration, and schedule or technical limits |
-  | Must have | P1 | Risks & Mitigations | Main risks, their impact, and how to avoid or respond to them |
-  | Must have | P1 | How to Test | Test approach, key scenarios, edge cases, and validation environments |
-  | Nice to have | P2 | Success Metrics | Post-launch metrics, baseline, target values, and observation period |
-  | Nice to have | P2 | Non-functional Requirements | Performance, security, privacy, availability, and compatibility requirements |
-  | Nice to have | P2 | Milestones & Deliverables | Phases, deliverables per phase, and key dates |
-  | Nice to have | P2 | Rollout & Rollback | Release, gradual rollout, data migration, and rollback plan |
-  | Nice to have | P2 | Observability & Operations | Logging, monitoring, alerting, troubleshooting, and maintenance ownership |
-  | Nice to have | P2 | Open Questions | Unresolved questions, their owners, and resolution deadlines |
-  | Nice to have | P3 | Alternatives & Trade-offs | Alternatives considered, the selection rationale, and accepted trade-offs |
-  | Nice to have | P3 | Decision Log & References | Key decisions, plus links to related documents, design files, and discussions |
-
-  When a Must have section has no confirmed content, or its content is unclear, ask the user specific questions about it and discuss it before filling it in. Do not omit the section or invent content such as owners, dates, or metrics. If the user answers TBD, keep the heading and mark the section TBD.
-- **Exceptions**: A template the user chose, or a section list the user gives for a specific document, takes precedence. This rule covers design documents only; Linear ticket descriptions follow CG-003, and the detail excluded there belongs in the design document.
-- **Validation**: Pending real-task validation. A compliant document contains all twelve Must have sections in the listed order, with no fabricated owners, dates, or metrics, and each unclear Must have section was raised with the user before it was filled in or marked TBD. A document missing a Must have heading, such as Out of Scope or Acceptance Criteria, or one that fills an unclear section with guesses, does not comply.
-- **Evidence**: Explicit user instructions captured on 2026-12-03 provided the section list, priorities, and clarification requirement. On 2026-12-07 the user additionally required a Notion Design stage for full feature development; that stage now uses this same section set without imposing it on unrelated ticket or consultation tasks.
+- **Applicability**: Explicit feature/project/design document requests, or the Design stage of a full feature under `CG-008`. Do not apply to tickets, PRs, or consultations.
+- **Action**: Follow the two-tier section structure in [project-documents.md](project-documents.md#prepare-the-design): use **Lightweight Design** (6 core sections: `Context`, `Problem & Goals`, `In Scope & Out of Scope`, `Design & Implementation Plan`, `Acceptance Criteria`, `How to Test`) for single-service medium features, and **Full Design** (all 12 `Must have` sections plus relevant `Nice to have` sections in exact order) for large, cross-team, money-movement, or architecture-changing work. Ask the user if the tier is uncertain. When a required section in the chosen tier lacks confirmed content or is unclear, ask specific questions before filling it in or marking it `TBD`; never invent owners, dates, or metrics.
+- **Exceptions**: A user-selected template, tier, or explicit section list takes precedence.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-004-structure-feature-and-project-design-documents-with-the-standard-section-set)).
 
 ### CG-005: Save project documents under Notion Projects with the Linear ticket title
 
 - **Type**: Personal preference; project-document placement and naming convention.
-- **Applicability**: Creating or saving project documentation, including design documents and general project documents, through coding-write.
-- **Action**: Read the default destination and title format from [config.json](../config.json) and follow the [project-document workflow](project-documents.md). Create a new page directly under the configured Notion Projects parent, using the same parent/child relationship the user described for Projects and project1. Use the related Linear issue identifier followed by its exact English title, or a faithful English translation of a non-English title, for example `SET-123 create service`; CG-006 governs document language. Obtain the actual issue information rather than inventing it, and do not rename the Linear issue. Verify the saved page's parent, title, body, and URL before reporting completion.
-- **Exceptions**: An explicit destination or draft-only request takes precedence. Reuse an identified existing design when continuing the same feature. Full feature work includes a Notion design under CG-008; narrow mechanical edits, ticket-only tasks, and learning do not automatically create project pages. Execution Test Reports follow CG-007 and the test_reports configuration: their parent is the actual design page, not Projects. Missing ticket information, inaccessible services, or an unverified creation outcome must be reported rather than invented or retried blindly.
-- **Validation**: Pending live Notion/Linear validation. A successful document save has a new child-page URL, the configured parent relationship, and the verified Linear-derived title and intended content. The project1 example and configured parent were supplied by the user but could not be inspected during capture.
-- **Evidence**: Explicit user instruction captured on 2026-12-04: project documentation should default to a new page under the specified Notion Projects page, matching the Projects/project1 relationship, with a title based on the Linear ticket identifier and title.
+- **Applicability**: Creating or saving project documentation (including designs) through `coding-write`.
+- **Action**: Read destination and title format from [config.json](../config.json) and follow [project-documents.md](project-documents.md). Create the page directly under the configured Notion `Projects` parent, titled `{issue_identifier} {issue_title}` (faithful English translation if non-English, without renaming the Linear issue). Verify parent, title, body, and URL after saving.
+- **Exceptions**: Explicit destinations or draft-only requests take precedence; reuse an identified existing design for the same feature. Execution test reports belong directly under the design page (`CG-007`). Report blockers rather than inventing data.
+- **Validation**: Pending live Notion/Linear validation ([history](rule-history.md#cg-005-save-project-documents-under-notion-projects-with-the-linear-ticket-title)).
 
 ### CG-006: Write every Notion document in English without imposing that requirement on Obsidian
 
 - **Type**: Personal preference; destination-specific document language.
-- **Applicability**: Creating or updating any Notion document, including project, design, general, and other document types in any Notion location.
-- **Action**: Follow the [shared document-language policy](../../../guidance/global.md#document-language). Save Notion titles, headings, body prose, tables, captions, diagram labels, and explanatory quotations in English even when the request or source is Chinese. Translate or paraphrase faithfully while preserving technical identifiers and links. For a Linear-derived page title, retain the issue identifier and translate a non-English issue title into English without changing the issue itself. Review the written content and read back the saved result when access is available.
-- **Exceptions**: This English-only requirement does not apply to Obsidian: follow the conversation language and its own vault rules and templates. It does not authorize translating source pages merely being read or bulk-rewriting unrelated existing content. If untouched preexisting content is non-English, report the scope limitation instead of claiming the entire page is compliant.
-- **Validation**: Pending live document validation. New Notion document content and titles are English, including translated Linear-derived titles where needed; authorized edits are English and remaining non-English source content is disclosed. Obsidian language is governed independently, not forced to English by this rule.
-- **Evidence**: Explicit user instruction captured on 2026-12-04: all documents written to Notion must be English; documents written to Obsidian have no such requirement.
+- **Applicability**: Creating or updating any Notion document in any location.
+- **Action**: Follow [global.md#document-language](../../../guidance/global.md#document-language). Write Notion titles, headings, body prose, tables, captions, diagram labels, and explanatory quotations in English, preserving technical identifiers and links. Read back to verify when accessible.
+- **Exceptions**: Does not apply to Obsidian (follow conversation language and vault rules). Does not authorize translating read-only sources or bulk-rewriting untouched existing content.
+- **Validation**: Pending live document validation ([history](rule-history.md#cg-006-write-every-notion-document-in-english-without-imposing-that-requirement-on-obsidian)).
 
 ### CG-007: Test in a lower environment before creating a PR and save the report as a Notion child of the design document
 
 - **Type**: Personal preference; pre-PR validation requirement.
-- **Applicability**: Before creating any pull request, including a draft PR, and during After Implementation in a full feature delivery under CG-008.
-- **Action**: Follow the [test-report workflow](pre-pr-validation.md) and CG-010's dev-first coverage assessment, deployment, and approval gate. Test the actual proposed revision in dev when sufficient, or only in the specifically human-approved alternative when dev cannot cover the required scenarios; local tests, mocks, and CI alone do not replace this. Preserve the existing scenarios and report fields: environment, tested commit/build/image, execution time, scenarios, actual results, evidence, and limitations. Also record the dev assessment and any actual non-dev approval. Save the actual report in English as a separate Notion page directly under the corresponding project's design page, using the test_reports configuration. Verify the saved child's real parent, body, tested revision, and URL. Include that verified Notion report-child link in the PR description. For test-report material, include only the link, not the report body or result summary in PR text/comments or the design body. Other normal PR description content is unaffected. Rerun affected checks and refresh the child report and PR link when later changes invalidate evidence.
-- **Exceptions**: Missing environment, deployment, tests, design, Notion access, or verified report persistence blocks PR creation and a claim of fully validated delivery. Failed or blocked results may be recorded honestly, but are not passing validation. Resolve missing or ambiguous destinations without inventing a design page, using Projects as the report parent, or substituting chat, a local draft, an inline design section, or the PR body. If deployment requires a PR first, explain the ordering conflict and obtain explicit direction; draft PRs do not bypass it.
-- **Validation**: Pending real-task validation. Dev coverage was assessed, any required non-dev target and scope received explicit human approval before deployment/testing, and required checks passed for the identified deployed revision. The actual report was saved and read back as a direct Notion child of the correct design page before PR creation. The PR description links to that report child, not merely the design parent, and contains no copied report body or result summary. A verified report link is compliant and required.
-- **Evidence**: On 2026-12-07 the user required lower-environment testing before PR creation, then selected a separate Notion report child under the design. The user subsequently clarified that the PR description must carry the report's Notion link rather than its contents. No actual environment tests, Notion writes, or PR creation occurred during maintenance.
+- **Applicability**: Before creating any PR (including draft PRs), and during After Implementation in a full feature under `CG-008`.
+- **Action**: Follow [pre-pr-validation.md](pre-pr-validation.md) and `CG-010`. Test the proposed revision in a lower environment (local/mock/CI alone is insufficient). Save the English Test Report directly under the design page using `test_reports` in [config.json](../config.json), read back to verify parent/revision/URL, and put **only the report link** in the PR description (never copy the report body/summary into PR text or the design body). Refresh on later invalidating changes.
+- **Exceptions**: Missing environment, deployment, design, Notion access, or report persistence blocks PR creation. If deployment requires a PR first, explain the conflict and ask for explicit direction.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-007-test-in-a-lower-environment-before-creating-a-pr-and-save-the-report-as-a-notion-child-of-the-design-document)).
 
 ### CG-008: Develop features through discussion, Notion design, implementation, and tested delivery
 
 - **Type**: Personal preference; staged feature-development workflow.
-- **Applicability**: Full feature implementation or material behavior changes. Keep explicit stage-only, ticket-only, document-only, review-only, consultation, and mechanical-edit requests within their actual scope.
-- **Action**: Follow the [four-stage lifecycle](feature-lifecycle.md). Before Design, read relevant source and actual Notion business documentation and discuss business intent, interfaces, SQL, monitoring, logs, performance, scope, validation, and material alternatives. During Design, write or update the English Notion design using the established section set, resolve required unknowns, and review the concrete design with the user before dependent implementation. Keep specification and implementation tasks within the design unless separate artifacts are requested. During Implementation, preserve all applicable existing rules and apply CG-009. After Implementation, perform the existing required testing and deliver its report as a Notion child of the design under CG-007. Reuse established decisions and approved designs instead of restarting the process.
-- **Exceptions**: A user may explicitly narrow the task or requested stage. Do not skip a required feature stage silently, impose the whole lifecycle on a standalone ticket or consultation, or infer testing success or document persistence. Universal pre-PR requirements still apply when a PR is requested. Missing essential source evidence, unresolved material design decisions, or unavailable delivery artifacts must be reported at the affected stage.
-- **Validation**: Pending real-task validation. A full feature has grounded discussion and decisions, an actual Notion design, implementation consistent with that design, and real test evidence in the verified report child. Report incomplete stages accurately. No extra spec, task, or implementation document is created merely to satisfy stage names.
-- **Evidence**: Explicit user instruction captured on 2026-12-07: add Before Design, Design, Implementation, and After Implementation stages; borrow Superpowers brainstorming, preserve existing rules and tests, and save design and child test report in Notion.
+- **Applicability**: Full feature implementation or material behavior changes. Keep stage-only, ticket-only, document-only, review-only, consultation, and narrow mechanical-edit requests within their actual scope.
+- **Action**: Follow [feature-lifecycle.md](feature-lifecycle.md): Before Design (grounded discussion of business/Notion context, interfaces, SQL, monitoring, logging, performance, validation, and alternatives) → Design (English Notion design under `CG-004`–`CG-006`, reviewed before dependent coding) → Implementation (`CG-009` + applicable rules) → After Implementation (`CG-010` + `CG-007` child report). Reuse already approved designs and decisions.
+- **Exceptions**: User may explicitly narrow the task/stage; universal pre-PR requirements still apply whenever a PR is requested.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-008-develop-features-through-discussion-notion-design-implementation-and-tested-delivery)).
 
 ### CG-009: Prefer reuse and the smallest complete implementation without weakening safeguards
 
 - **Type**: Engineering lesson; user-requested implementation convention inspired by Ponytail.
-- **Applicability**: Implementing, fixing, or refactoring code, especially the Implementation stage of a feature.
-- **Action**: Understand the requirement and actual impact first, including callers, consumers, tests, fixtures, configuration, and exports. Prefer established project implementations and conventions, then suitable standard-library/platform capabilities and installed dependencies; add new code or dependencies only when justified. Implement the complete requested behavior with a small, understandable change. Avoid unrequested abstractions, wrappers, options, frameworks, future-proofing, and unrelated cleanup. A shared-root-cause fix must account for affected callers. Preserve meaningful checks and tests, validation, data-loss prevention, error handling, security, accessibility, and requested behavior when simplifying or moving code.
-- **Exceptions**: Minimum size is not the primary goal when it harms correctness, readability, project conventions, or known requirements. Required design sections, source investigation, meaningful test coverage, lower-environment validation, and report delivery are not optional extras. Do not mechanically shorten learning explanations or create meaningless tests merely because a branch or loop exists.
-- **Validation**: Pending real-task validation. The complete impact surface is handled, relevant behavior and safeguards remain, and the change introduces no unjustified machinery. Validate behavior with appropriate evidence rather than using line count as proof of quality.
-- **Evidence**: Explicit user instruction captured on 2026-12-07: preserve current implementation rules while borrowing Ponytail's principles to prevent AI overdesign and overimplementation.
+- **Applicability**: Implementing, fixing, or refactoring code.
+- **Action**: Inspect callers, consumers, tests, fixtures, and configuration first. Prefer established project implementations/conventions, then standard libraries/installed dependencies; add new code or dependencies only when justified. Deliver the complete behavior as a small, understandable change without speculative abstractions, wrappers, or unrelated cleanup. Preserve validation, error handling, security, data safety, accessibility, and requested behavior.
+- **Exceptions**: Minimum size never overrides correctness, readability, conventions, or required verification.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-009-prefer-reuse-and-the-smallest-complete-implementation-without-weakening-safeguards)).
 
 ### CG-010: Evaluate dev coverage first and require human approval for another test environment
 
 - **Type**: Personal preference; environment-selection and deployment/testing approval requirement.
-- **Applicability**: Planning or executing environment-based tests, including lower-environment validation during After Implementation and before PR creation.
-- **Action**: Follow the [dev-first assessment](pre-pr-validation.md#assess-dev-coverage-before-selecting-an-environment). Evaluate whether dev can cover the required scenarios using actual dependencies, data, configuration, permissions, integration behavior, observability, and relevant workload needs. If dev is sufficient, deploy the proposed revision to dev using the established project workflow, verify the deployed version, and run the tests there. If dev is insufficient, explicitly explain why, identify the missing coverage, name the proposed alternative environment and deployment/test scope, and wait for explicit human approval before deploying, changing that target for testing, or running tests there. Record the assessment, selected environment, and any actual approval in the Notion test-report child.
-- **Exceptions**: Unknown coverage, unavailable dev access, or failed deployment is not proof of adequacy and does not authorize testing elsewhere. Investigate and report the specific blocker. General task/design approval, CI success, prior tasks, silence, or the agent's own judgment do not constitute fallback approval. Existing human approval for this same disclosed target and scope need not be requested again; a new target or expanded scope requires approval. Host and project permission controls still apply. Local checks and read-only investigation may continue, but incomplete environment coverage must not be called fully validated.
-- **Validation**: Pending real-task validation. The record shows a concrete dev-coverage assessment; either the actual proposed revision was deployed and tested in dev, or the human explicitly approved the named alternative and scope before any non-dev deployment/testing. The report and PR gate retain the existing evidence, persistence, and link-only PR requirements.
-- **Evidence**: Explicit user instruction captured on 2026-12-08: first evaluate whether dev can cover testing, deploy and test in dev when it can, otherwise state why dev cannot cover it and propose the necessary environment, which requires human approval.
+- **Applicability**: Planning or executing environment-based tests (including After Implementation and pre-PR validation).
+- **Action**: Follow [pre-pr-validation.md#assess-dev-coverage-before-selecting-an-environment](pre-pr-validation.md#assess-dev-coverage-before-selecting-an-environment). Assess `dev` coverage first; if sufficient, deploy and test in `dev`. Otherwise explain the missing coverage, name the proposed environment and scope, and wait for explicit human approval before deploying or testing outside `dev`. Record the assessment and any approval in the Notion test-report child.
+- **Exceptions**: Unknown coverage, unavailable `dev` access, or failed deployment does not authorize autonomous fallback. Re-approval is not needed for the same already-approved target and scope.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-010-evaluate-dev-coverage-first-and-require-human-approval-for-another-test-environment)).
 
 ### CG-011: Handle both null and empty values for API inputs
 
 - **Type**: Engineering lesson; user-required API correctness check.
-- **Applicability**: Implementing, changing, or reviewing an API endpoint, including request parsing, generated request models, controller mapping, service logic, and the queries or downstream calls the inputs reach. Applies to optional lists, maps, strings, and other fields that can be absent, explicitly null, or empty.
-- **Action**: For each optional input, decide and verify the intended behavior for absent, explicit `null`, and empty values (such as `[]`, `{}`, or `""`), and make sure every layer handles all of them without errors. Check transport and framework defaults: a GET query parameter that is omitted is usually null, while a generated JSON request model may default a missing list to empty, so the same filter can reach shared code in different forms. Guard each downstream use the same way, for example skip a filter when a list is null or empty instead of building an invalid `IN ()` clause. When two endpoints share logic, such as GET and POST forms of one search, confirm both produce the same result for these cases. Add tests for null and empty inputs on the changed paths.
-- **Exceptions**: When the contract intentionally gives null and empty different meanings, such as empty meaning "match nothing", keep that behavior and document it in the API specification and tests rather than treating both as "no filter". Required fields that validation already rejects need only the validation behavior tested.
-- **Validation**: Pending real-task validation. A compliant change shows the decided behavior for absent, null, and empty values on each optional input it touches, with tests or real requests covering those cases on every endpoint that shares the logic. A change where only one of null or empty is guarded, or where an omitted JSON field yields a 500, does not comply.
-- **Evidence**: Explicit user instruction captured on 2026-12-09, after a lower-environment GET/POST parity run found that the new JSON-body search endpoint returned 500 whenever one optional list filter was omitted or empty, while an explicit null worked. Source review confirmed the data-access check guarded only null. Runtime behavior indicated that the omitted JSON field arrived as an empty list; the generated model source was not inspected. The GET form passed null and failed only when sent an empty value.
+- **Applicability**: Implementing, changing, or reviewing an API endpoint (request parsing, generated models, controller/service mapping, and downstream queries/calls) for optional lists, maps, or strings.
+- **Action**: Decide and verify intended behavior for absent, explicit `null`, and empty (`[]`, `{}`, `""`) inputs across every layer, accounting for transport/model defaults (e.g., omitted query param → `null` vs omitted JSON field → `[]`). Guard downstream uses identically (e.g., skip filter for both null and empty), keep GET/POST parity, and add tests for both `null` and empty cases.
+- **Exceptions**: When the contract intentionally distinguishes `null` vs empty, document and test that distinction. Required fields rejected by validation need only validation tests.
+- **Validation**: Pending real-task validation ([history](rule-history.md#cg-011-handle-both-null-and-empty-values-for-api-inputs)).
 
 ## Retired IDs
 

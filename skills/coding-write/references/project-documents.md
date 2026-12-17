@@ -12,7 +12,42 @@ Execution test reports have a different parent and title policy: read test_repor
 
 1. Establish the actual related Linear issue and its full title from the user, verified current task context, or authorized issue access. If only the issue identifier is known, retrieve the title rather than inventing it. Ask about materially missing or ambiguous issue information before publishing; do not create a Linear issue just to name a document.
 2. Use the configured project title template, such as SET-123 create service. This is an illustrative example, not an issue to fetch or a page to create. Include the identifier once; use the exact English issue title or a faithful English translation without renaming the issue. Add its actual link when available; do not invent URLs.
-3. Apply CG-004 in a feature's Design stage or an explicitly requested design-level document. Preserve every required section, the established clarification behavior, and meaningful optional sections. Record confirmed expected behavior and acceptance conditions as the specification, and dependency-ordered implementation tasks with validation under Implementation Plan. Do not create separate spec/task/implementation pages unless the user requests them.
+3. Apply CG-004 in a feature's Design stage or an explicitly requested design-level document. Choose the tier matching the task scope (ask if uncertain; a user-specified tier or section list always takes precedence):
+
+   - **Lightweight Design** (default for single-service, medium-scope features): include all 6 core sections below in order, plus any optional sections from the full table only when they add real value (do not force questions or `TBD` for omitted optional sections).
+     1. `Context` — Background, current state, and why the work is happening now
+     2. `Problem & Goals` — The problem to solve and expected outcome
+     3. `In Scope & Out of Scope` — Explicit delivery boundary to prevent scope creep
+     4. `Design & Implementation Plan` — Approach, interfaces, SQL/monitoring/logging impacts, and dependency-ordered implementation tasks
+     5. `Acceptance Criteria` — Verifiable completion conditions
+     6. `How to Test` — Test scenarios, edge cases, and lower-environment coverage plan
+
+   - **Full Design** (for large, cross-team, money-movement, or architecture-changing features): use the standard 20-section table below in exact order, including every `Must have` section and relevant `Nice to have` sections.
+
+   For any required section in the chosen tier that lacks confirmed content or is unclear, ask the user specific questions before filling it in or marking it `TBD`; never invent owners, dates, or metrics. Keep expected behavior and acceptance conditions in the relevant sections, and dependency-ordered implementation tasks with validation under `Design & Implementation Plan` / `Implementation Plan`. Do not create separate spec/task/implementation pages unless the user requests them. If `flex2-spec` owns an API contract, keep that contract authoritative and link it rather than maintaining a competing hand-written copy.
+
+   | Category | Priority | Section | Content |
+   | --- | --- | --- | --- |
+   | Must have | P0 | Context | Project background, current state, and why the work is happening now |
+   | Must have | P0 | Problem & Goals | The problem to solve and the expected outcome |
+   | Must have | P0 | In Scope | What this effort explicitly delivers |
+   | Must have | P0 | Out of Scope | What this effort explicitly does not do, to prevent scope creep |
+   | Must have | P0 | Acceptance Criteria | Verifiable completion conditions that define when the work can be accepted |
+   | Must have | P1 | Users & Use Cases | Target users, core usage scenarios, and flows |
+   | Must have | P1 | Ownership & Stakeholders | Owner, contributors, reviewers, and decision makers |
+   | Must have | P1 | Design | Overall approach, system interactions, and interface or data design |
+   | Must have | P1 | Implementation Plan | How the work will land, task breakdown, and implementation order |
+   | Must have | P1 | Dependencies & Constraints | Prerequisites, external collaboration, and schedule or technical limits |
+   | Must have | P1 | Risks & Mitigations | Main risks, their impact, and how to avoid or respond to them |
+   | Must have | P1 | How to Test | Test approach, key scenarios, edge cases, and validation environments |
+   | Nice to have | P2 | Success Metrics | Post-launch metrics, baseline, target values, and observation period |
+   | Nice to have | P2 | Non-functional Requirements | Performance, security, privacy, availability, and compatibility requirements |
+   | Nice to have | P2 | Milestones & Deliverables | Phases, deliverables per phase, and key dates |
+   | Nice to have | P2 | Rollout & Rollback | Release, gradual rollout, data migration, and rollback plan |
+   | Nice to have | P2 | Observability & Operations | Logging, monitoring, alerting, troubleshooting, and maintenance ownership |
+   | Nice to have | P2 | Open Questions | Unresolved questions, their owners, and resolution deadlines |
+   | Nice to have | P3 | Alternatives & Trade-offs | Alternatives considered, the selection rationale, and accepted trade-offs |
+   | Nice to have | P3 | Decision Log & References | Key decisions, plus links to related documents, design files, and discussions |
 4. Distinguish decisions confirmed during Before Design from proposals, open questions, and actual implementation. Do not invent owners, dates, metrics, or decisions, copy the example page as a mandatory template, or impose the design section set on unrelated documents.
 5. Apply CG-006 and the [shared language policy](../../../guidance/global.md#document-language): Notion titles, body, headings, tables, captions, and diagram labels are English. Obsidian remains governed by its own language rules.
 

@@ -40,9 +40,16 @@ Use the agreed design and plan. Preserve every applicable existing rule, includi
 
 Apply CG-009: reuse established project implementations and conventions first, then suitable standard-library/platform capabilities or installed dependencies, and add new code or dependencies only when justified. Avoid speculative abstractions, options, wrappers, frameworks, and unrelated cleanup. Optimize for a small understandable complete solution, not line-count reduction. Preserve validation, meaningful error handling, security, data safety, accessibility, and explicitly requested behavior.
 
-Implement in coherent steps and run meaningful checks as behavior changes; do not defer all testing until the end. Tests should detect an actual defect or protect a relevant invariant, not mirror the implementation. Do not introduce local API models to evade CG-001. If new evidence changes the agreed behavior or approach, explain the impact and revisit the affected discussion/design before proceeding with that material change; routine implementation choices need not restart the workflow.
+Implement in coherent, dependency-ordered steps following the `Implementation Plan` in the approved design (for example: spec/client update → data/SQL layer → service logic → controller/API → tests). Run relevant compilation and unit checks after each completed step before moving to the next, rather than deferring all testing until the end. When the user requests parallelizing independent implementation tasks across Orca workers, keep each worker scoped to a concrete step from the plan. Tests should detect an actual defect or protect a relevant invariant, not mirror the implementation. Do not introduce local API models to evade CG-001. If new evidence changes the agreed behavior or approach, explain the impact and revisit the affected discussion/design before proceeding with that material change; routine implementation choices need not restart the workflow.
 
 Keep the plan and design accurate as implementation progresses. Record actual deviations and unresolved limitations without inventing completion. Do not apply the framework's default commit/push preference to unrelated business-repository changes; follow the user's actual authorization there.
+
+Before moving to `After Implementation`, run an **Implementation Exit Check** and report its status:
+
+- **CG-001**: Any `flex2-spec` contract change uses the updated generated client with no handwritten DTOs or local substitute models.
+- **CG-002**: New or modified SQL/ORM queries have been reviewed for optimization opportunities or documented as needing no change.
+- **CG-011**: New or modified optional API inputs (including shared GET/POST paths) handle and test `absent`, explicit `null`, and empty (`[]`, `{}`, `""`) values consistently.
+- **Local checks & review**: Affected local build and unit/integration tests pass; for large or money-movement changes, note that the user can run an independent `/coding-review` (optionally with a cross-family model in a separate tab or worker) before lower-environment deployment.
 
 ## 4. After Implementation
 

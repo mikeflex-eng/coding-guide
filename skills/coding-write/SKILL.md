@@ -1,6 +1,7 @@
 ---
 name: coding-write
 description: Develop features through Before Design discussion, Notion Design, minimal complete Implementation, and After Implementation testing with a Notion test-report child page. Also apply relevant rules to code reviews, tickets, and project documentation. Use rule for writing lessons and global for shared personal instructions. Shared by local Codex and Claude Code.
+effort: high
 ---
 
 # Coding Write
@@ -20,7 +21,14 @@ Treat mode words as leading arguments or explicit maintenance intent, not incide
 
 ## Task workflow
 
-Read the latest [writing rules](references/rules.md), identify the task goal, and select applicable rules and project conventions. Full feature development, including new functionality and material behavior changes, uses the [four-stage lifecycle](references/feature-lifecycle.md) by default:
+Read the latest [writing rules](references/rules.md), identify the task goal, and load only the additional workflow references needed for that task:
+
+- **Narrow mechanical code edit or bug fix**: Apply `rules.md` directly (especially `CG-001`, `CG-002`, `CG-009`, `CG-011`); do not load design templates or impose the full feature lifecycle. Load [pre-pr-validation.md](references/pre-pr-validation.md) only if creating a PR.
+- **Ticket-only task**: Apply `CG-003` (and `CG-006` only if writing to Notion).
+- **Standalone design or project document**: Read [project-documents.md](references/project-documents.md) (`CG-004`–`CG-006`).
+- **Full feature or material behavior change**: Read [feature-lifecycle.md](references/feature-lifecycle.md) (`CG-008`), loading [project-documents.md](references/project-documents.md) during Design and [pre-pr-validation.md](references/pre-pr-validation.md) during After Implementation / before any PR.
+
+Full feature development, including new functionality and material behavior changes, uses the four-stage lifecycle by default:
 
 | Stage | Required outcome |
 | --- | --- |
